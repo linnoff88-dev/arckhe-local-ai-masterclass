@@ -1,41 +1,30 @@
-ï»¿# IA Local Masterclass
+[![arckhe-local-ai-masterclass — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+# IA Local Masterclass
 
+Curso completo e profundo sobre **IA local** — rodar modelos de IA na sua própria máquina, com soberania, privacidade e uso ilimitado.
 
-Curso completo e profundo sobre **IA local** ê¢â¬â rodar modelos de IA na sua prêÂ³pria mêÂ¡quina, com soberania, privacidade e uso ilimitado.
-
-Inspirado na tese do vêÂ­deo *"The most important concept to learn in AI"* (Alex Finn) ê¢â¬â hardware encarecendo + modelos de fronteira sendo restringidos ê¢â â IA local como caminho de soberania ê¢â¬â o curso vai alêÂ©m do vêÂ­deo e entrega o **passo a passo prêÂ¡tico**, do laptop ao multi-mêÂ¡quina.
+Inspirado na tese do vídeo *"The most important concept to learn in AI"* (Alex Finn) — hardware encarecendo + modelos de fronteira sendo restringidos → IA local como caminho de soberania — o curso vai além do vídeo e entrega o **passo a passo prático**, do laptop ao multi-máquina.
 
 ## Trilhas
 
-1. **Fundamentos** ê¢â¬â por que (e o que êÂ©) IA local, o mito do "burro e lento", anatomia de um LLM.
-2. **Hardware & Lab** ê¢â¬â categorias de hardware, o que cabe na sua mêÂ¡quina, SO/drivers, rede privada com Tailscale.
-3. **InstalaêÂ§êÂ£o & TêÂ©cnicas** ê¢â¬â Ollama, Open WebUI/LM Studio, GGUF/quantizaêÂ§êÂ£o, parêÂ¢metros, API local, embeddings & RAG.
-4. **AvanêÂ§ado & Agentes 24/7** ê¢â¬â orquestraêÂ§êÂ£o, agentes sempre-on, e 3 soluêÂ§êÂµes passo a passo (scanner de seguranêÂ§a, vigia da web, buddy local).
+1. **Fundamentos** — por que (e o que é) IA local, o mito do "burro e lento", anatomia de um LLM.
+2. **Hardware & Lab** — categorias de hardware, o que cabe na sua máquina, SO/drivers, rede privada com Tailscale.
+3. **Instalação & Técnicas** — Ollama, Open WebUI/LM Studio, GGUF/quantização, parâmetros, API local, embeddings & RAG.
+4. **Avançado & Agentes 24/7** — orquestração, agentes sempre-on, e 3 soluções passo a passo (scanner de segurança, vigia da web, buddy local).
 
-**4 trilhas êÂ· 20 mêÂ³dulos êÂ· 120 têÂ³picos.**
+**4 trilhas · 20 módulos · 120 tópicos.**
 
-PêÂ¡gina êÂºnica, self-contained (HTML + Tailwind CDN + JS inline), com camada de aprendizagem: progresso, marcar-lido, anotaêÂ§êÂµes, "minha jornada", temas e modo leitura. Abre direto no navegador.
+Página única, self-contained (HTML + Tailwind CDN + JS inline), com camada de aprendizagem: progresso, marcar-lido, anotações, "minha jornada", temas e modo leitura. Abre direto no navegador.
 
-Acesse: **https://linnoff88-dev.github.io/arckhe-/**
+Acesse: **https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/**
 
-Feito com o padrêÂ£o ARCKHÉ AI êÂ· [ARCKHÉ AI](https://ARCKHÉ AI)
+Feito com o padrão ARCKHÉ AI · [https://linnoff88-dev.github.io/arckhe-local-ai-masterclass](https://linnoff88-dev.github.io/arckhe-local-ai-masterclass)
 
-<!-- ARCKHÉ-backlink:v1 -->
+<!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://www.ARCKHÉ AI/cursos/187-ia-local-masterclass-ia-na-sua-maquina-soberania-privacidade-e-agentes-24-7/)
-- [Guia: como aprender inteligêÂªncia artificial](https://www.ARCKHÉ AI/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://www.ARCKHÉ AI/cursos/)
-<!-- /ARCKHÉ-backlink:v1 -->
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/cursos/187-ia-local-masterclass-ia-na-sua-maquina-soberania-privacidade-e-agentes-24-7/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/aprender-inteligencia-artificial/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/cursos/)
+<!-- /arckhe-backlink:v1 -->

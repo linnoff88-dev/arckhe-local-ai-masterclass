@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="local-ai" name="ARCKHÉ-course"/>
-<title>3.4 Parâmetros e qualidade | IA Local Masterclass</title>
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="local-ai" name="ARCKHÉ-course"> <title>3.4 Parâmetros e qualidade | IA Local Masterclass</title> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -33,16 +54,7 @@
       var ACC = { emerald:[152,76,45], blue:[217,91,60], purple:[258,90,66], amber:[38,92,50], teal:[174,72,41], rose:[350,89,60] };
       var a = ACC[p.accent]||ACC.emerald; s.setProperty('--accent-h',a[0]+''); s.setProperty('--accent-s',a[1]+'%'); s.setProperty('--accent-l',a[2]+'%'); s.setProperty('--accent','hsl('+a[0]+' '+a[1]+'% '+a[2]+'%)');
     } catch(err){ try{ document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; }catch(e){} }
-  })();
-  </script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="../../assets/learn.css" rel="stylesheet"/>
-<script data-ARCKHÉ-manifest="" type="application/json">
-  {
+  })(); </script> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <link href="../../assets/learn.css" rel="stylesheet"> <script data-arckhé-manifest="" type="application/json"> {
     "course": "local-ai",
     "tracks": [
       { "n": "1", "title": "Fundamentos", "modules": [
@@ -57,10 +69,10 @@
         { "id": "2-3", "title": "Sistema operacional, drivers e base", "topics": 6, "href": "curso/trilha2/modulo-2-3.html" },
         { "id": "2-4", "title": "Rede privada com Tailscale", "topics": 6, "href": "curso/trilha2/modulo-2-4.html" }
       ]},
-      { "n": "3", "title": "Instalaçêo & Técnicas", "modules": [
+      { "n": "3", "title": "Instalação & Técnicas", "modules": [
         { "id": "3-1", "title": "Primeiro modelo rodando: Ollama", "topics": 6, "href": "curso/trilha3/modulo-3-1.html" },
         { "id": "3-2", "title": "Interface tipo ChatGPT: Open WebUI & LM Studio", "topics": 6, "href": "curso/trilha3/modulo-3-2.html" },
-        { "id": "3-3", "title": "Escolhendo e baixando o modelo certo: GGUF e quantizaçêo", "topics": 6, "href": "curso/trilha3/modulo-3-3.html" },
+        { "id": "3-3", "title": "Escolhendo e baixando o modelo certo: GGUF e quantização", "topics": 6, "href": "curso/trilha3/modulo-3-3.html" },
         { "id": "3-4", "title": "Parâmetros e qualidade: contexto, temperatura, offload", "topics": 6, "href": "curso/trilha3/modulo-3-4.html" },
         { "id": "3-5", "title": "Servindo via API local compatível com OpenAI", "topics": 6, "href": "curso/trilha3/modulo-3-5.html" },
         { "id": "3-6", "title": "Embeddings, memória & RAG básico", "topics": 6, "href": "curso/trilha3/modulo-3-6.html" }
@@ -74,583 +86,16 @@
         { "id": "4-6", "title": "Performance, escala & troubleshooting", "topics": 6, "href": "curso/trilha4/modulo-4-6.html" }
       ]}
     ]
-  }
-  </script>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124,58,237,0.12); }
-    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124,58,237,0.25); }
-    html:not(.dark) .hover\:bg-purple-500\/30:hover { background-color: rgba(124,58,237,0.18); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/arckhe-/curso/trilha3/modulo-3-4.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/arckhe-/en/curso/trilha3/modulo-3-4.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/arckhe-/es/curso/trilha3/modulo-3-4.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha3/modulo-3-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha3/modulo-3-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:bg-dark-800 focus:rounded-lg" href="#conteudo">Pular para o conteúdo</a>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🖥️</span>
-<span class="font-bold text-lg hidden sm:inline">IA Local Masterclass</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Hardware</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Instalaçêo</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
-<button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav aria-label="Trilha de navegaçêo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-purple-400" href="../../index.html">Início</a><span>/</span>
-<a class="hover:text-purple-400" href="index.html">Instalaçêo &amp; Técnicas</a><span>/</span>
-<span class="text-purple-400">Módulo 3.4</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.4</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🎛️ Parâmetros e qualidade: contexto, temperatura, offload</h1>
-<p class="text-lg text-neutral-300 max-w-3xl">O modelo já roda — agora vem o que separa "funciona" de "responde bem e rápido". Aqui você aprende os botões que importam: <strong class="text-neutral-100">janela de contexto, temperatura, system prompt e offload de GPU</strong> — e como diagnosticar quando algo sai lento ou ruim.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~40</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Médio</div><div class="text-xs text-neutral-400">Nível</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid lg:grid-cols-[230px_1fr] gap-8">
-<!-- TOC -->
-<aside class="hidden lg:block">
-<nav aria-label="Índice da página" class="sticky top-24 self-start" data-ARCKHÉ-toc="">
-<p class="text-xs text-neutral-400 mb-2 uppercase tracking-wide">Seçêo <span class="ARCKHÉ-toc-pos" data-ARCKHÉ-section-counter="">1</span> de 6</p>
-<ol class="space-y-1 text-sm">
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-1">1. Janela de contexto na prática</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-2">2. Temperatura, top_p e top_k</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-3">3. System prompt: dirigindo o modelo</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-4">4. Offload GPU/CPU e camadas</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-5">5. KV cache, batch e desempenho</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-6">6. Diagnóstico: lento ou ruim?</a></li>
-</ol>
-<div aria-label="Progresso do módulo 3.4" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter mt-6 pt-4 border-t border-dark-600" data-ARCKHÉ-meter="modulo:3-4" role="progressbar">
-<div class="flex items-center justify-between mb-1"><span class="text-xs text-neutral-400">Módulo</span><span class="text-xs text-purple-400 font-bold" data-ARCKHÉ-meter-pct="">0%</span></div>
-<div class="ARCKHÉ-bar h-1.5 rounded-full bg-dark-700 overflow-hidden"><div class="ARCKHÉ-bar__fill h-full bg-purple-500" data-ARCKHÉ-meter-fill="" style="width:0%"></div></div>
-<p class="text-[11px] text-neutral-500 mt-1"><span data-ARCKHÉ-meter-frac="">0 de 6</span></p>
-</div>
-</nav>
-</aside>
-<main class="ARCKHÉ-prose min-w-0" id="conteudo">
-<h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2>
-<!-- TÓPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-module="3-4" data-ARCKHÉ-topic="modulo-3-4#topico-1" data-ARCKHÉ-track="3" id="topico-1" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">📏 Janela de contexto na prática</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-4-t1-p1">A <strong class="text-purple-400">janela de contexto</strong> é quanta coisa o modelo "lê de uma vez" antes de responder — sua pergunta, o histórico do chat e qualquer texto que você cole. Se a janela for pequena, o modelo "esquece" o começo da conversa. Se for grande demais, ela come memória sem necessidade.</p>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> Novo aqui?</h3>
-<p class="text-neutral-300 text-sm"><strong>"Janela de contexto"</strong> = o limite de tokens que entram de uma vez (ex.: 8192 = ~6 mil palavras). No Ollama isso é o parâmetro <span class="font-mono text-purple-400">num_ctx</span>. <strong>"Token"</strong> = um pedaço de palavra; ~4 caracteres em média. <strong>"KV cache"</strong> = a memória de trabalho que o modelo monta para cada token do contexto — ela cresce junto com <span class="font-mono text-purple-400">num_ctx</span> e é o que faz contexto longo pesar na VRAM.</p>
-</div>
-<p class="text-neutral-300 mb-4 leading-relaxed" data-ARCKHÉ-block="m3-4-t1-p2">Decidir o tamanho da janela é um equilíbrio em três passos:</p>
-<div class="space-y-6 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-neutral-100 mb-1">Comece pelo padrêo</h4>
-<p class="text-neutral-300 text-sm">Muitos modelos vêm com <span class="font-mono text-purple-400">num_ctx</span> de 2048 ou 4096. Para chat e perguntas curtas, isso já basta — nêo mexa só por mexer.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-neutral-100 mb-1">Aumente quando a tarefa pede</h4>
-<p class="text-neutral-300 text-sm">Vai colar um documento longo, código grande ou um histórico extenso? Suba para 8192, 16384 ou mais — desde que o modelo suporte aquele limite.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-neutral-100 mb-1">Pague o preço em memória</h4>
-<p class="text-neutral-300 text-sm">Dobrar a janela ≈ dobrar o KV cache. Se a VRAM estourar, o modelo desce camadas para a CPU e fica lento — ou simplesmente dá <em>out of memory</em>.</p>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-<p class="text-neutral-300 text-sm">Nêo ligue 128k de contexto "por garantia". Se você normalmente faz perguntas curtas, uma janela de 4k–8k responde mais rápido e libera VRAM para as <em>camadas</em> do modelo — que é o que mais importa para a qualidade.</p>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">num_ctx</div><div class="text-xs text-neutral-400">tamanho da janela</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">KV cache</div><div class="text-xs text-neutral-400">cresce com a janela</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Curto</div><div class="text-xs text-neutral-400">rápido, leve</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Longo</div><div class="text-xs text-neutral-400">pesado, mais lento</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-4#topico-2" id="topico-2" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">🌡️ Temperatura, top_p e top_k</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-4-t2-p1">A cada token, o modelo tem várias palavras candidatas. <strong class="text-purple-400">Temperatura</strong>, <strong class="text-purple-400">top_p</strong> e <strong class="text-purple-400">top_k</strong> decidem o quanto ele se arrisca na hora de escolher. Esses três botões controlam o eixo <em>preciso ⟷ criativo</em>.</p>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> Novo aqui?</h3>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li><strong>Temperatura</strong> — quêo "criativo/aleatório" o modelo é. Baixa (0–0.3) = determinístico e repetível; alta (0.8–1.2) = diverso e surpreendente.</li>
-<li><strong>top_p</strong> (nucleus) — corta a cauda: só considera as palavras que somam, por exemplo, 90% da probabilidade (<span class="font-mono text-purple-400">top_p 0.9</span>).</li>
-<li><strong>top_k</strong> — limita a escolha às <em>k</em> palavras mais prováveis (<span class="font-mono text-purple-400">top_k 40</span>). Mexa em temperatura primeiro; top_p/top_k sêo ajuste fino.</li>
-</ul>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3 flex items-center"><span class="mr-2">📋</span> Receitas por tarefa</h3>
-<div class="overflow-x-auto rounded-xl border border-dark-600 mb-6">
-<table class="w-full text-sm text-left">
-<thead class="bg-dark-700 text-neutral-300">
-<tr>
-<th class="px-4 py-3 font-semibold">Tarefa</th>
-<th class="px-4 py-3 font-semibold">temperatura</th>
-<th class="px-4 py-3 font-semibold">top_p</th>
-<th class="px-4 py-3 font-semibold">Por quê</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-dark-600">
-<tr class="bg-dark-800">
-<td class="px-4 py-3 text-neutral-100 font-medium">Código / SQL</td>
-<td class="px-4 py-3 font-mono text-purple-400">0.1–0.2</td>
-<td class="px-4 py-3 font-mono text-neutral-300">0.9</td>
-<td class="px-4 py-3 text-neutral-400">precisêo e respostas reproduzíveis</td>
-</tr>
-<tr class="bg-dark-800">
-<td class="px-4 py-3 text-neutral-100 font-medium">Extraçêo / JSON</td>
-<td class="px-4 py-3 font-mono text-purple-400">0.0–0.2</td>
-<td class="px-4 py-3 font-mono text-neutral-300">0.8</td>
-<td class="px-4 py-3 text-neutral-400">formato rígido, sem inventar campos</td>
-</tr>
-<tr class="bg-dark-800">
-<td class="px-4 py-3 text-neutral-100 font-medium">Chat / explicaçêo</td>
-<td class="px-4 py-3 font-mono text-purple-400">0.5–0.7</td>
-<td class="px-4 py-3 font-mono text-neutral-300">0.9</td>
-<td class="px-4 py-3 text-neutral-400">natural, mas ainda focado</td>
-</tr>
-<tr class="bg-dark-800">
-<td class="px-4 py-3 text-neutral-100 font-medium">Brainstorm / criativo</td>
-<td class="px-4 py-3 font-mono text-purple-400">0.9–1.2</td>
-<td class="px-4 py-3 font-mono text-neutral-300">0.95</td>
-<td class="px-4 py-3 text-neutral-400">diversidade, ideias inesperadas</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Temperatura baixa serve para</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Gerar código que precisa compilar</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Extrair dados em formato fixo</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Respostas que devem ser sempre iguais</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Classificaçêo e roteamento</span></li>
-</ul>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h4 class="font-bold text-blue-400 mb-4">✓ Temperatura alta serve para</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Gerar muitas variações de uma ideia</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Textos de marketing e títulos</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Quebrar repetiçêo e respostas "engessadas"</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Ficçêo e roteiros</span></li>
-</ul>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-4#topico-3" id="topico-3" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">🎭 System prompt: dirigindo o modelo</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-4-t3-p1">Antes de qualquer pergunta, o <strong class="text-purple-400">system prompt</strong> diz ao modelo <em>quem ele é</em> e <em>como deve responder</em>. É a alavanca de qualidade mais barata que existe: bem escrito, ele corrige verborragia, formato e tom sem você trocar de modelo.</p>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> Novo aqui?</h3>
-<p class="text-neutral-300 text-sm"><strong>"System prompt"</strong> é uma instruçêo fixa, separada da sua mensagem, que vale para a conversa toda. Pense nele como o "cargo e regras do funcionário": define <strong>papel</strong> (o que ele é), <strong>formato</strong> (como entrega) e <strong>restrições</strong> (o que nêo pode fazer).</p>
-</div>
-<div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🧱</span> Os três blocos de um bom system prompt</h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Papel:</strong> "Você é um assistente técnico conciso para desenvolvedores."</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Formato:</strong> "Responda em no máximo 5 linhas. Use bullets quando listar passos."</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Restrições:</strong> "Se nêo souber, diga que nêo sabe. Nêo invente comandos."</span></li>
-</ul>
-</div>
-<!-- COPY-RUN: system prompt reutilizável -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">⌨️</span> Exemplo prático: um "assistente técnico conciso"</h3>
-<p class="text-neutral-400 text-sm mb-3"><strong>Objetivo:</strong> um system prompt reutilizável que você cola em qualquer modelo (Ollama, Open WebUI, API) para respostas curtas e diretas. Salve como <span class="font-mono text-purple-400">system.txt</span> ou use no Modelfile.</p>
-<div class="font-mono text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto mb-3">
-<div class="text-neutral-500"># system prompt — assistente técnico conciso</div>
-<div>Você é um assistente técnico conciso para</div>
-<div>desenvolvedores. Regras:</div>
-<div>- Responda direto, sem introduçêo nem preâmbulo.</div>
-<div>- Máximo de 5 linhas, salvo se eu pedir mais.</div>
-<div>- Para passos, use uma lista numerada curta.</div>
-<div>- Mostre comandos em bloco de código.</div>
-<div>- Se nêo tiver certeza, diga "nêo sei" — nêo invente.</div>
-<div>- Responda sempre em português do Brasil.</div>
-</div>
-<p class="text-neutral-400 text-sm mb-3"><strong>Como usar no Ollama (Modelfile):</strong></p>
-<div class="font-mono text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto mb-3">
-<div class="text-neutral-500"># arquivo: Modelfile</div>
-<div>FROM qwen2.5:7b</div>
-<div>SYSTEM "Você é um assistente técnico conciso... (cole acima)"</div>
-<div class="text-neutral-500 mt-2"># criar e rodar</div>
-<div>ollama create tecnico -f Modelfile</div>
-<div>ollama run tecnico</div>
-</div>
-<p class="text-neutral-400 text-sm"><strong>Como verificar:</strong> faça a mesma pergunta no modelo base e no <span class="font-mono text-purple-400">tecnico</span>. O segundo deve responder bem mais curto e direto, sem o "Claro! Aqui está...".</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-4#topico-4" id="topico-4" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">🧩 Offload GPU/CPU e camadas</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-4-t4-p1">Um modelo é uma pilha de <strong class="text-purple-400">camadas</strong>. O ideal é que todas caibam na GPU, onde rodam rápido. Quando nêo cabem, o runtime <em>transborda</em> as que sobram para a CPU — e essas ficam bem mais lentas. O parâmetro que controla isso é o <span class="font-mono text-purple-400">num_gpu</span>.</p>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> Novo aqui?</h3>
-<p class="text-neutral-300 text-sm"><strong>"Offload"</strong> = empurrar parte do trabalho da GPU para a CPU. <strong>"num_gpu"</strong> (no Ollama) = quantas camadas do modelo sêo colocadas na GPU; o resto vai para a CPU/RAM. Mais camadas na GPU = mais rápido, <em>desde que</em> caibam na VRAM. Se você forçar camadas demais e a VRAM estourar, vira <em>out of memory</em>.</p>
-</div>
-<div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="As camadas do modelo sêo divididas: a maioria roda na GPU, rápida, e o restante transborda para a CPU, lenta — controlado pelo parâmetro num_gpu" class="w-full h-auto" role="img" viewbox="0 0 1000 260">
-<defs>
-<lineargradient id="m34-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient>
-<filter height="180%" id="m34-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m34-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.12" r="1.3"></circle></pattern>
-<marker id="m34-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#c084fc"></path></marker>
-<marker id="m34-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
-</defs>
-<rect fill="url(#m34-grid)" height="260" width="1000" x="0" y="0"></rect>
-<!-- GPU panel -->
-<g filter="url(#m34-glow)"><rect fill="#1a1230" height="190" rx="16" stroke="url(#m34-grad)" stroke-width="2.5" width="380" x="60" y="44"></rect></g>
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="17" font-weight="700" text-anchor="middle" x="250" y="72">GPU · VRAM</text>
-<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="250" y="90">rápido · num_gpu = 7</text>
-<g font-family="Inter,sans-serif" font-size="11" font-weight="600">
-<g><rect fill="url(#m34-grad)" height="16" rx="4" width="316" x="92" y="100"></rect><text fill="#1a1230" x="100" y="112">Camada 1</text></g>
-<g><rect fill="url(#m34-grad)" height="16" rx="4" width="316" x="92" y="119"></rect><text fill="#1a1230" x="100" y="131">Camada 2</text></g>
-<g><rect fill="url(#m34-grad)" height="16" rx="4" width="316" x="92" y="138"></rect><text fill="#1a1230" x="100" y="150">Camada 3</text></g>
-<g><rect fill="url(#m34-grad)" height="16" rx="4" width="316" x="92" y="157"></rect><text fill="#1a1230" x="100" y="169">Camada 4</text></g>
-<g><rect fill="url(#m34-grad)" height="16" rx="4" width="316" x="92" y="176"></rect><text fill="#1a1230" x="100" y="188">Camada 5</text></g>
-<g><rect fill="url(#m34-grad)" height="16" rx="4" width="316" x="92" y="195"></rect><text fill="#1a1230" x="100" y="207">Camada 6</text></g>
-<g><rect fill="url(#m34-grad)" height="16" rx="4" width="316" x="92" y="214"></rect><text fill="#1a1230" x="100" y="226">Camada 7</text></g>
-</g>
-<!-- transbordo -->
-<g fill="none" opacity="0.85" stroke="#697B93" stroke-width="2.5">
-<path d="M440,150 C500,150 500,150 560,150" marker-end="url(#m34-ahc)"></path>
-</g>
-<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="500" y="138">transborda</text>
-<!-- CPU panel -->
-<rect fill="#0e1b26" height="190" rx="16" stroke="#697B93" stroke-width="2" width="380" x="560" y="44"></rect>
-<text fill="#697B93" font-family="Inter,sans-serif" font-size="17" font-weight="700" text-anchor="middle" x="750" y="72">CPU · RAM</text>
-<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="750" y="90">lento · o que nêo coube</text>
-<g font-family="Inter,sans-serif" font-size="11" font-weight="600">
-<g><rect fill="#16364a" height="16" rx="4" stroke="#697B93" stroke-width="1" width="316" x="592" y="120"></rect><text fill="#bfe6ff" x="600" y="132">Camada 8</text></g>
-<g><rect fill="#16364a" height="16" rx="4" stroke="#697B93" stroke-width="1" width="316" x="592" y="143"></rect><text fill="#bfe6ff" x="600" y="155">Camada 9</text></g>
-<g><rect fill="#16364a" height="16" rx="4" stroke="#697B93" stroke-width="1" width="316" x="592" y="166"></rect><text fill="#bfe6ff" x="600" y="178">Camada 10</text></g>
-</g>
-<text fill="#7fb4cc" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="750" y="206">cada camada aqui = mais devagar</text>
-</svg>
-</div>
-<p class="text-sm text-neutral-400 mb-6">Leia da esquerda para a direita: as <strong class="text-neutral-200">7 primeiras camadas</strong> (roxo) couberam na GPU e voam; as <strong class="text-neutral-200">3 que sobraram</strong> (ciano) transbordaram para a CPU e arrastam a velocidade. Subir <span class="font-mono text-neutral-200">num_gpu</span> move a fronteira para a direita — até a VRAM encher.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Offload equilibrado</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Caem todas (ou quase) as camadas na GPU</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Sobra VRAM para o KV cache do contexto</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Escolheu um quant (Q4_K_M) que cabe folgado</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>tokens/s estável e previsível</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Offload mal ajustado</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Metade das camadas foi parar na CPU</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>num_gpu forçado alto → out of memory</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Modelo grande demais para a VRAM disponível</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Velocidade despenca a cada token</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-<p class="text-neutral-300 text-sm">O Ollama tenta detectar o offload sozinho — na maioria dos casos, deixe automático. Só ajuste <span class="font-mono">num_gpu</span> manualmente se você quiser caber um modelo um pouco maior (descendo algumas camadas de propósito) ou se rodar duas coisas na mesma GPU.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-4#topico-5" id="topico-5" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">⚡ KV cache, batch e desempenho</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-4-t5-p1">Velocidade nêo é só "GPU boa". Três coisas mexem no <strong class="text-purple-400">tokens/s</strong>: quanta memória o KV cache come, o tamanho do batch e onde as camadas estêo. Aqui você junta os parâmetros num lugar só — via API.</p>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> O que acelera × o que desacelera</h3>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Modelo cabendo inteiro na GPU</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Janela de contexto só do tamanho que precisa</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Quantizaçêo de KV cache (q8/q4) para liberar VRAM</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Manter o modelo "quente" (carregado) entre chamadas</span></li>
-</ul>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Camadas transbordando para a CPU</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>num_ctx gigante "por garantia"</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Swapping em disco quando a RAM enche</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Recarregar o modelo a cada requisiçêo</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> Novo aqui?</h3>
-<p class="text-neutral-300 text-sm"><strong>"Batch"</strong> = quantos tokens o modelo processa de uma vez na fase de leitura do prompt; batch maior acelera prompts longos, mas usa mais memória. <strong>"Quantizaçêo de KV cache"</strong> = guardar a memória de trabalho em precisêo menor (ex.: <span class="font-mono text-purple-400">q8_0</span>) para caber contexto maior na mesma VRAM — com perda mínima.</p>
-</div>
-<!-- COPY-RUN: Ollama via API com options -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">⌨️</span> Exemplo prático: parâmetros via API do Ollama</h3>
-<p class="text-neutral-400 text-sm mb-3"><strong>Objetivo:</strong> rodar uma geraçêo controlada, passando temperatura e janela de contexto juntas no campo <span class="font-mono text-purple-400">options</span>. Cole no terminal (o Ollama precisa estar rodando).</p>
-<div class="font-mono text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto mb-3">
-<div class="text-neutral-500"># geraçêo determinística com contexto de 8k</div>
-<div>curl http://localhost:11434/api/generate -d '{</div>
-<div>  "model": "qwen2.5:7b",</div>
-<div>  "prompt": "Explique o que é num_ctx em 2 linhas.",</div>
-<div>  "stream": false,</div>
-<div>  "options": {"temperature":0.2,"num_ctx":8192}</div>
-<div>}'</div>
-</div>
-<p class="text-neutral-400 text-sm"><strong>Como verificar:</strong> rode o mesmo comando duas vezes. Com <span class="font-mono text-purple-400">temperature:0.2</span> as respostas saem quase idênticas (determinístico). Troque para <span class="font-mono text-purple-400">1.0</span> e repita: agora elas variam bem mais. O campo <span class="font-mono text-purple-400">eval_count / eval_duration</span> na resposta JSON te dá os tokens/s.</p>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">tokens/s</div><div class="text-xs text-neutral-400">a métrica-chave</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">KV cache</div><div class="text-xs text-neutral-400">come VRAM</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Batch</div><div class="text-xs text-neutral-400">acelera o prompt</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Swap</div><div class="text-xs text-neutral-400">o vilêo lento</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-4#topico-6" id="topico-6" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">🩺 Diagnóstico: por que está lento ou ruim?</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-4-t6-p1">Quando a saída decepciona, o problema quase sempre é um dos quatro suspeitos: modelo grande demais, quantizaçêo agressiva demais, contexto enorme ou swap em disco. Este checklist separa "está lento" de "está ruim".</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Sintoma: está LENTO</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Modelo grande demais → camadas na CPU</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>num_ctx enorme → KV cache estourou a VRAM</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>RAM cheia → swapping em disco</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Modelo recarregando a cada chamada</span></li>
-</ul>
-</div>
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Como resolver o LENTO</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Desça um tamanho (14B → 7B) ou um quant</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Reduza num_ctx para o que a tarefa exige</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Feche apps que comem RAM; cheque com <span class="font-mono">ollama ps</span></span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Mantenha o modelo carregado (keep-alive)</span></li>
-</ul>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Sintoma: está RUIM</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quant agressivo (Q2/Q3) → respostas frágeis</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Temperatura alta numa tarefa que pede precisêo</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sem system prompt → modelo "viaja"</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Contexto curto → ele esquece o início</span></li>
-</ul>
-</div>
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Como resolver o RUIM</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Suba para Q4_K_M/Q5_K_M (o ponto doce)</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Baixe a temperatura para 0.1–0.2</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Adicione um system prompt claro (tópico 3)</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Aumente num_ctx o suficiente para a conversa</span></li>
-</ul>
-</div>
-</div>
-<!-- CHECAGEM LEVE -->
-<div class="ARCKHÉ-check mb-6 bg-dark-800 border border-dark-600 rounded-xl p-6" data-ARCKHÉ-check="modulo-3-4#q1">
-<p class="font-medium mb-4">Auto-checagem (opcional): você precisa gerar SQL que seja sempre igual e correto. Qual ajuste faz mais sentido?</p>
-<div class="ARCKHÉ-check-options space-y-2">
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="0" type="button">A) Temperatura alta (0.9) para o modelo "pensar mais"</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">B) Temperatura baixa (0.1–0.2) para respostas determinísticas e reproduzíveis</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="2" type="button">C) Aumentar num_ctx para 32k — isso melhora a precisêo</button>
-</div>
-<div aria-live="polite" class="mt-4 text-sm" data-ARCKHÉ-check-feedback="" role="status"></div>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Lento</div><div class="text-xs text-neutral-400">→ memória/offload</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Ruim</div><div class="text-xs text-neutral-400">→ quant/temp/prompt</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">ollama ps</div><div class="text-xs text-neutral-400">vê o que carregou</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Mudar 1</div><div class="text-xs text-neutral-400">por vez, e medir</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do módulo</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Contexto (num_ctx) é equilíbrio</strong><span class="text-neutral-400"> — só do tamanho que a tarefa pede; ele pesa no KV cache.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Temperatura escolhe preciso × criativo</strong><span class="text-neutral-400"> — baixa para código/extraçêo, alta para brainstorm.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">System prompt é alavanca barata</strong><span class="text-neutral-400"> — papel + formato + restrições mudam a qualidade sem trocar de modelo.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Offload e diagnóstico</strong><span class="text-neutral-400"> — camadas na GPU = rápido; separe "lento" (memória) de "ruim" (quant/temp/prompt).</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-purple-400 mb-2">Próximo módulo:</h3>
-<p class="text-neutral-300">3.5 — Servindo via API local</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-3-3.html">← Módulo anterior</a>
-<a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="modulo-3-5.html">Próximo módulo →</a>
-</div>
-</div>
-</section>
-</main>
-</div>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>IA Local Masterclass · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    function toggleTopic(button){const t=button.closest('.topic-item');const e=t.querySelector('.topic-explanation');const c=button.closest('.bg-dark-800');if(c){c.querySelectorAll('.topic-explanation.active').forEach(x=>{if(x!==e)x.classList.remove('active')})}e.classList.toggle('active');const ex=e.classList.contains('active');button.setAttribute('aria-expanded',ex?'true':'false')}
+  } </script> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .hover\:bg-purple-500\/30:hover{background-color:rgba(124,58,237,.18)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/curso/trilha3/modulo-3-4.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/en/curso/trilha3/modulo-3-4.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/es/curso/trilha3/modulo-3-4.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha3/modulo-3-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha3/modulo-3-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:bg-dark-800 focus:rounded-lg" href="#conteudo">Pular para o conteúdo</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🖥️</span> <span class="font-bold text-lg hidden sm:inline">IA Local Masterclass</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Hardware</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Instalação</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a> <button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav aria-label="Trilha de navegação" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-purple-400" href="../../index.html">Início</a><span>/</span> <a class="hover:text-purple-400" href="index.html">Instalação &amp; Técnicas</a><span>/</span> <span class="text-purple-400">Módulo 3.4</span> </div> </nav> <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.4</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🎛️ Parâmetros e qualidade: contexto, temperatura, offload</h1> <p class="text-lg text-neutral-300 max-w-3xl">O modelo já roda — agora vem o que separa "funciona" de "responde bem e rápido". Aqui você aprende os botões que importam: <strong class="text-neutral-100">janela de contexto, temperatura, system prompt e offload de GPU</strong> — e como diagnosticar quando algo sai lento ou ruim.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~40</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Médio</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid lg:grid-cols-[230px_1fr] gap-8"> <aside class="hidden lg:block"> <nav aria-label="Índice da página" class="sticky top-24 self-start" data-arckhé-toc=""> <p class="text-xs text-neutral-400 mb-2 uppercase tracking-wide">Seção <span class="ARCKHÉ-toc-pos" data-arckhé-section-counter="">1</span> de 6</p> <ol class="space-y-1 text-sm"> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-1">1. Janela de contexto na prática</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-2">2. Temperatura, top_p e top_k</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-3">3. System prompt: dirigindo o modelo</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-4">4. Offload GPU/CPU e camadas</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-5">5. KV cache, batch e desempenho</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-6">6. Diagnóstico: lento ou ruim?</a></li> </ol> <div aria-label="Progresso do módulo 3.4" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter mt-6 pt-4 border-t border-dark-600" data-arckhé-meter="modulo:3-4" role="progressbar"> <div class="flex items-center justify-between mb-1"><span class="text-xs text-neutral-400">Módulo</span><span class="text-xs text-purple-400 font-bold" data-arckhé-meter-pct="">0%</span></div> <div class="ARCKHÉ-bar h-1.5 rounded-full bg-dark-700 overflow-hidden"><div class="ARCKHÉ-bar__fill h-full bg-purple-500" data-arckhé-meter-fill="" style="width:0%"></div></div> <p class="text-[11px] text-neutral-500 mt-1"><span data-arckhé-meter-frac="">0 de 6</span></p> </div> </nav> </aside> <main class="ARCKHÉ-prose min-w-0" id="conteudo"> <h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2> <section class="mb-16" data-arckhé-module="3-4" data-arckhé-topic="modulo-3-4#topico-1" data-arckhé-track="3" id="topico-1" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">📏 Janela de contexto na prática</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-4-t1-p1">A <strong class="text-purple-400">janela de contexto</strong> é quanta coisa o modelo "lê de uma vez" antes de responder — sua pergunta, o histórico do chat e qualquer texto que você cole. Se a janela for pequena, o modelo "esquece" o começo da conversa. Se for grande demais, ela come memória sem necessidade.</p> <div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> Novo aqui?</h3> <p class="text-neutral-300 text-sm"><strong>"Janela de contexto"</strong> = o limite de tokens que entram de uma vez (ex.: 8192 = ~6 mil palavras). No Ollama isso é o parâmetro <span class="font-mono text-purple-400">num_ctx</span>. <strong>"Token"</strong> = um pedaço de palavra; ~4 caracteres em média. <strong>"KV cache"</strong> = a memória de trabalho que o modelo monta para cada token do contexto — ela cresce junto com <span class="font-mono text-purple-400">num_ctx</span> e é o que faz contexto longo pesar na VRAM.</p> </div> <p class="text-neutral-300 mb-4 leading-relaxed" data-arckhé-block="m3-4-t1-p2">Decidir o tamanho da janela é um equilíbrio em três passos:</p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-neutral-100 mb-1">Comece pelo padrão</h4> <p class="text-neutral-300 text-sm">Muitos modelos vêm com <span class="font-mono text-purple-400">num_ctx</span> de 2048 ou 4096. Para chat e perguntas curtas, isso já basta — não mexa só por mexer.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-neutral-100 mb-1">Aumente quando a tarefa pede</h4> <p class="text-neutral-300 text-sm">Vai colar um documento longo, código grande ou um histórico extenso? Suba para 8192, 16384 ou mais — desde que o modelo suporte aquele limite.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-neutral-100 mb-1">Pague o preço em memória</h4> <p class="text-neutral-300 text-sm">Dobrar a janela ≈ dobrar o KV cache. Se a VRAM estourar, o modelo desce camadas para a CPU e fica lento — ou simplesmente dá <em>out of memory</em>.</p> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300 text-sm">Não ligue 128k de contexto "por garantia". Se você normalmente faz perguntas curtas, uma janela de 4k–8k responde mais rápido e libera VRAM para as <em>camadas</em> do modelo — que é o que mais importa para a qualidade.</p> </div> <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">num_ctx</div><div class="text-xs text-neutral-400">tamanho da janela</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">KV cache</div><div class="text-xs text-neutral-400">cresce com a janela</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Curto</div><div class="text-xs text-neutral-400">rápido, leve</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Longo</div><div class="text-xs text-neutral-400">pesado, mais lento</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-4#topico-2" id="topico-2" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">🌡️ Temperatura, top_p e top_k</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-4-t2-p1">A cada token, o modelo tem várias palavras candidatas. <strong class="text-purple-400">Temperatura</strong>, <strong class="text-purple-400">top_p</strong> e <strong class="text-purple-400">top_k</strong> decidem o quanto ele se arrisca na hora de escolher. Esses três botões controlam o eixo <em>preciso ⟷ criativo</em>.</p> <div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> Novo aqui?</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li><strong>Temperatura</strong> — quão "criativo/aleatório" o modelo é. Baixa (0–0.3) = determinístico e repetível; alta (0.8–1.2) = diverso e surpreendente.</li> <li><strong>top_p</strong> (nucleus) — corta a cauda: só considera as palavras que somam, por exemplo, 90% da probabilidade (<span class="font-mono text-purple-400">top_p 0.9</span>).</li> <li><strong>top_k</strong> — limita a escolha às <em>k</em> palavras mais prováveis (<span class="font-mono text-purple-400">top_k 40</span>). Mexa em temperatura primeiro; top_p/top_k são ajuste fino.</li> </ul> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3 flex items-center"><span class="mr-2">📋</span> Receitas por tarefa</h3> <div class="overflow-x-auto rounded-xl border border-dark-600 mb-6"> <table class="w-full text-sm text-left"> <thead class="bg-dark-700 text-neutral-300"> <tr> <th class="px-4 py-3 font-semibold">Tarefa</th> <th class="px-4 py-3 font-semibold">temperatura</th> <th class="px-4 py-3 font-semibold">top_p</th> <th class="px-4 py-3 font-semibold">Por quê</th> </tr> </thead> <tbody class="divide-y divide-dark-600"> <tr class="bg-dark-800"> <td class="px-4 py-3 text-neutral-100 font-medium">Código / SQL</td> <td class="px-4 py-3 font-mono text-purple-400">0.1–0.2</td> <td class="px-4 py-3 font-mono text-neutral-300">0.9</td> <td class="px-4 py-3 text-neutral-400">precisão e respostas reproduzíveis</td> </tr> <tr class="bg-dark-800"> <td class="px-4 py-3 text-neutral-100 font-medium">Extração / JSON</td> <td class="px-4 py-3 font-mono text-purple-400">0.0–0.2</td> <td class="px-4 py-3 font-mono text-neutral-300">0.8</td> <td class="px-4 py-3 text-neutral-400">formato rígido, sem inventar campos</td> </tr> <tr class="bg-dark-800"> <td class="px-4 py-3 text-neutral-100 font-medium">Chat / explicação</td> <td class="px-4 py-3 font-mono text-purple-400">0.5–0.7</td> <td class="px-4 py-3 font-mono text-neutral-300">0.9</td> <td class="px-4 py-3 text-neutral-400">natural, mas ainda focado</td> </tr> <tr class="bg-dark-800"> <td class="px-4 py-3 text-neutral-100 font-medium">Brainstorm / criativo</td> <td class="px-4 py-3 font-mono text-purple-400">0.9–1.2</td> <td class="px-4 py-3 font-mono text-neutral-300">0.95</td> <td class="px-4 py-3 text-neutral-400">diversidade, ideias inesperadas</td> </tr> </tbody> </table> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Temperatura baixa serve para</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Gerar código que precisa compilar</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Extrair dados em formato fixo</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Respostas que devem ser sempre iguais</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Classificação e roteamento</span></li> </ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">✓ Temperatura alta serve para</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Gerar muitas variações de uma ideia</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Textos de marketing e títulos</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Quebrar repetição e respostas "engessadas"</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">✓</span><span>Ficção e roteiros</span></li> </ul> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-4#topico-3" id="topico-3" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🎭 System prompt: dirigindo o modelo</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-4-t3-p1">Antes de qualquer pergunta, o <strong class="text-purple-400">system prompt</strong> diz ao modelo <em>quem ele é</em> e <em>como deve responder</em>. É a alavanca de qualidade mais barata que existe: bem escrito, ele corrige verborragia, formato e tom sem você trocar de modelo.</p> <div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> Novo aqui?</h3> <p class="text-neutral-300 text-sm"><strong>"System prompt"</strong> é uma instrução fixa, separada da sua mensagem, que vale para a conversa toda. Pense nele como o "cargo e regras do funcionário": define <strong>papel</strong> (o que ele é), <strong>formato</strong> (como entrega) e <strong>restrições</strong> (o que não pode fazer).</p> </div> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🧱</span> Os três blocos de um bom system prompt</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Papel:</strong> "Você é um assistente técnico conciso para desenvolvedores."</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Formato:</strong> "Responda em no máximo 5 linhas. Use bullets quando listar passos."</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Restrições:</strong> "Se não souber, diga que não sabe. Não invente comandos."</span></li> </ul> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">⌨️</span> Exemplo prático: um "assistente técnico conciso"</h3> <p class="text-neutral-400 text-sm mb-3"><strong>Objetivo:</strong> um system prompt reutilizável que você cola em qualquer modelo (Ollama, Open WebUI, API) para respostas curtas e diretas. Salve como <span class="font-mono text-purple-400">system.txt</span> ou use no Modelfile.</p> <div class="font-mono text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto mb-3"> <div class="text-neutral-500"># system prompt — assistente técnico conciso</div> <div>Você é um assistente técnico conciso para</div> <div>desenvolvedores. Regras:</div> <div>- Responda direto, sem introdução nem preâmbulo.</div> <div>- Máximo de 5 linhas, salvo se eu pedir mais.</div> <div>- Para passos, use uma lista numerada curta.</div> <div>- Mostre comandos em bloco de código.</div> <div>- Se não tiver certeza, diga "não sei" — não invente.</div> <div>- Responda sempre em português do Brasil.</div> </div> <p class="text-neutral-400 text-sm mb-3"><strong>Como usar no Ollama (Modelfile):</strong></p> <div class="font-mono text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto mb-3"> <div class="text-neutral-500"># arquivo: Modelfile</div> <div>FROM qwen2.5:7b</div> <div>SYSTEM "Você é um assistente técnico conciso... (cole acima)"</div> <div class="text-neutral-500 mt-2"># criar e rodar</div> <div>ollama create tecnico -f Modelfile</div> <div>ollama run tecnico</div> </div> <p class="text-neutral-400 text-sm"><strong>Como verificar:</strong> faça a mesma pergunta no modelo base e no <span class="font-mono text-purple-400">tecnico</span>. O segundo deve responder bem mais curto e direto, sem o "Claro! Aqui está...".</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-4#topico-4" id="topico-4" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">🧩 Offload GPU/CPU e camadas</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-4-t4-p1">Um modelo é uma pilha de <strong class="text-purple-400">camadas</strong>. O ideal é que todas caibam na GPU, onde rodam rápido. Quando não cabem, o runtime <em>transborda</em> as que sobram para a CPU — e essas ficam bem mais lentas. O parâmetro que controla isso é o <span class="font-mono text-purple-400">num_gpu</span>.</p> <div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> Novo aqui?</h3> <p class="text-neutral-300 text-sm"><strong>"Offload"</strong> = empurrar parte do trabalho da GPU para a CPU. <strong>"num_gpu"</strong> (no Ollama) = quantas camadas do modelo são colocadas na GPU; o resto vai para a CPU/RAM. Mais camadas na GPU = mais rápido, <em>desde que</em> caibam na VRAM. Se você forçar camadas demais e a VRAM estourar, vira <em>out of memory</em>.</p> </div> <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="As camadas do modelo são divididas: a maioria roda na GPU, rápida, e o restante transborda para a CPU, lenta — controlado pelo parâmetro num_gpu" class="w-full h-auto" role="img" viewbox="0 0 1000 260"> <defs> <lineargradient id="m34-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient> <filter height="180%" id="m34-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m34-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.12" r="1.3"></circle></pattern> <marker id="m34-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#c084fc"></path></marker> <marker id="m34-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker> </defs> <rect fill="url(#m34-grid)" height="260" width="1000" x="0" y="0"></rect> <g filter="url(#m34-glow)"><rect fill="#1a1230" height="190" rx="16" stroke="url(#m34-grad)" stroke-width="2.5" width="380" x="60" y="44"></rect></g> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="17" font-weight="700" text-anchor="middle" x="250" y="72">GPU · VRAM</text> <text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="250" y="90">rápido · num_gpu = 7</text> <g font-family="Inter,sans-serif" font-size="11" font-weight="600"> <g><rect fill="url(#m34-grad)" height="16" rx="4" width="316" x="92" y="100"></rect><text fill="#1a1230" x="100" y="112">Camada 1</text></g> <g><rect fill="url(#m34-grad)" height="16" rx="4" width="316" x="92" y="119"></rect><text fill="#1a1230" x="100" y="131">Camada 2</text></g> <g><rect fill="url(#m34-grad)" height="16" rx="4" width="316" x="92" y="138"></rect><text fill="#1a1230" x="100" y="150">Camada 3</text></g> <g><rect fill="url(#m34-grad)" height="16" rx="4" width="316" x="92" y="157"></rect><text fill="#1a1230" x="100" y="169">Camada 4</text></g> <g><rect fill="url(#m34-grad)" height="16" rx="4" width="316" x="92" y="176"></rect><text fill="#1a1230" x="100" y="188">Camada 5</text></g> <g><rect fill="url(#m34-grad)" height="16" rx="4" width="316" x="92" y="195"></rect><text fill="#1a1230" x="100" y="207">Camada 6</text></g> <g><rect fill="url(#m34-grad)" height="16" rx="4" width="316" x="92" y="214"></rect><text fill="#1a1230" x="100" y="226">Camada 7</text></g> </g> <g fill="none" opacity="0.85" stroke="#697B93" stroke-width="2.5"> <path d="M440,150 C500,150 500,150 560,150" marker-end="url(#m34-ahc)"></path> </g> <text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="500" y="138">transborda</text> <rect fill="#0e1b26" height="190" rx="16" stroke="#697B93" stroke-width="2" width="380" x="560" y="44"></rect> <text fill="#697B93" font-family="Inter,sans-serif" font-size="17" font-weight="700" text-anchor="middle" x="750" y="72">CPU · RAM</text> <text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="750" y="90">lento · o que não coube</text> <g font-family="Inter,sans-serif" font-size="11" font-weight="600"> <g><rect fill="#16364a" height="16" rx="4" stroke="#697B93" stroke-width="1" width="316" x="592" y="120"></rect><text fill="#bfe6ff" x="600" y="132">Camada 8</text></g> <g><rect fill="#16364a" height="16" rx="4" stroke="#697B93" stroke-width="1" width="316" x="592" y="143"></rect><text fill="#bfe6ff" x="600" y="155">Camada 9</text></g> <g><rect fill="#16364a" height="16" rx="4" stroke="#697B93" stroke-width="1" width="316" x="592" y="166"></rect><text fill="#bfe6ff" x="600" y="178">Camada 10</text></g> </g> <text fill="#7fb4cc" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="750" y="206">cada camada aqui = mais devagar</text> </svg> </div> <p class="text-sm text-neutral-400 mb-6">Leia da esquerda para a direita: as <strong class="text-neutral-200">7 primeiras camadas</strong> (roxo) couberam na GPU e voam; as <strong class="text-neutral-200">3 que sobraram</strong> (ciano) transbordaram para a CPU e arrastam a velocidade. Subir <span class="font-mono text-neutral-200">num_gpu</span> move a fronteira para a direita — até a VRAM encher.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Offload equilibrado</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Caem todas (ou quase) as camadas na GPU</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Sobra VRAM para o KV cache do contexto</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Escolheu um quant (Q4_K_M) que cabe folgado</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>tokens/s estável e previsível</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Offload mal ajustado</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Metade das camadas foi parar na CPU</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>num_gpu forçado alto → out of memory</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Modelo grande demais para a VRAM disponível</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Velocidade despenca a cada token</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300 text-sm">O Ollama tenta detectar o offload sozinho — na maioria dos casos, deixe automático. Só ajuste <span class="font-mono">num_gpu</span> manualmente se você quiser caber um modelo um pouco maior (descendo algumas camadas de propósito) ou se rodar duas coisas na mesma GPU.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-4#topico-5" id="topico-5" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">⚡ KV cache, batch e desempenho</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-4-t5-p1">Velocidade não é só "GPU boa". Três coisas mexem no <strong class="text-purple-400">tokens/s</strong>: quanta memória o KV cache come, o tamanho do batch e onde as camadas estão. Aqui você junta os parâmetros num lugar só — via API.</p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">📊</span> O que acelera × o que desacelera</h3> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm"> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Modelo cabendo inteiro na GPU</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Janela de contexto só do tamanho que precisa</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Quantização de KV cache (q8/q4) para liberar VRAM</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Manter o modelo "quente" (carregado) entre chamadas</span></li> </ul> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Camadas transbordando para a CPU</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>num_ctx gigante "por garantia"</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Swapping em disco quando a RAM enche</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Recarregar o modelo a cada requisição</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> Novo aqui?</h3> <p class="text-neutral-300 text-sm"><strong>"Batch"</strong> = quantos tokens o modelo processa de uma vez na fase de leitura do prompt; batch maior acelera prompts longos, mas usa mais memória. <strong>"Quantização de KV cache"</strong> = guardar a memória de trabalho em precisão menor (ex.: <span class="font-mono text-purple-400">q8_0</span>) para caber contexto maior na mesma VRAM — com perda mínima.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">⌨️</span> Exemplo prático: parâmetros via API do Ollama</h3> <p class="text-neutral-400 text-sm mb-3"><strong>Objetivo:</strong> rodar uma geração controlada, passando temperatura e janela de contexto juntas no campo <span class="font-mono text-purple-400">options</span>. Cole no terminal (o Ollama precisa estar rodando).</p> <div class="font-mono text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto mb-3"> <div class="text-neutral-500"># geração determinística com contexto de 8k</div> <div>curl http://localhost:11434/api/generate -d '{</div> <div>  "model": "qwen2.5:7b",</div> <div>  "prompt": "Explique o que é num_ctx em 2 linhas.",</div> <div>  "stream": false,</div> <div>  "options": {"temperature":0.2,"num_ctx":8192}</div> <div>}'</div> </div> <p class="text-neutral-400 text-sm"><strong>Como verificar:</strong> rode o mesmo comando duas vezes. Com <span class="font-mono text-purple-400">temperature:0.2</span> as respostas saem quase idênticas (determinístico). Troque para <span class="font-mono text-purple-400">1.0</span> e repita: agora elas variam bem mais. O campo <span class="font-mono text-purple-400">eval_count / eval_duration</span> na resposta JSON te dá os tokens/s.</p> </div> <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">tokens/s</div><div class="text-xs text-neutral-400">a métrica-chave</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">KV cache</div><div class="text-xs text-neutral-400">come VRAM</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Batch</div><div class="text-xs text-neutral-400">acelera o prompt</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Swap</div><div class="text-xs text-neutral-400">o vilão lento</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-4#topico-6" id="topico-6" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🩺 Diagnóstico: por que está lento ou ruim?</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-4-t6-p1">Quando a saída decepciona, o problema quase sempre é um dos quatro suspeitos: modelo grande demais, quantização agressiva demais, contexto enorme ou swap em disco. Este checklist separa "está lento" de "está ruim".</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Sintoma: está LENTO</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Modelo grande demais → camadas na CPU</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>num_ctx enorme → KV cache estourou a VRAM</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>RAM cheia → swapping em disco</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Modelo recarregando a cada chamada</span></li> </ul> </div> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Como resolver o LENTO</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Desça um tamanho (14B → 7B) ou um quant</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Reduza num_ctx para o que a tarefa exige</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Feche apps que comem RAM; cheque com <span class="font-mono">ollama ps</span></span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Mantenha o modelo carregado (keep-alive)</span></li> </ul> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Sintoma: está RUIM</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Quant agressivo (Q2/Q3) → respostas frágeis</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Temperatura alta numa tarefa que pede precisão</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sem system prompt → modelo "viaja"</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Contexto curto → ele esquece o início</span></li> </ul> </div> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Como resolver o RUIM</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Suba para Q4_K_M/Q5_K_M (o ponto doce)</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Baixe a temperatura para 0.1–0.2</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Adicione um system prompt claro (tópico 3)</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Aumente num_ctx o suficiente para a conversa</span></li> </ul> </div> </div> <div class="ARCKHÉ-check mb-6 bg-dark-800 border border-dark-600 rounded-xl p-6" data-arckhé-check="modulo-3-4#q1"> <p class="font-medium mb-4">Auto-checagem (opcional): você precisa gerar SQL que seja sempre igual e correto. Qual ajuste faz mais sentido?</p> <div class="ARCKHÉ-check-options space-y-2"> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="0" type="button">A) Temperatura alta (0.9) para o modelo "pensar mais"</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="1" type="button">B) Temperatura baixa (0.1–0.2) para respostas determinísticas e reproduzíveis</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="2" type="button">C) Aumentar num_ctx para 32k — isso melhora a precisão</button> </div> <div aria-live="polite" class="mt-4 text-sm" data-arckhé-check-feedback="" role="status"></div> </div> <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Lento</div><div class="text-xs text-neutral-400">→ memória/offload</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Ruim</div><div class="text-xs text-neutral-400">→ quant/temp/prompt</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">ollama ps</div><div class="text-xs text-neutral-400">vê o que carregou</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Mudar 1</div><div class="text-xs text-neutral-400">por vez, e medir</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Contexto (num_ctx) é equilíbrio</strong><span class="text-neutral-400"> — só do tamanho que a tarefa pede; ele pesa no KV cache.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Temperatura escolhe preciso × criativo</strong><span class="text-neutral-400"> — baixa para código/extração, alta para brainstorm.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">System prompt é alavanca barata</strong><span class="text-neutral-400"> — papel + formato + restrições mudam a qualidade sem trocar de modelo.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Offload e diagnóstico</strong><span class="text-neutral-400"> — camadas na GPU = rápido; separe "lento" (memória) de "ruim" (quant/temp/prompt).</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-purple-400 mb-2">Próximo módulo:</h3> <p class="text-neutral-300">3.5 — Servindo via API local</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-3-3.html">← Módulo anterior</a> <a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="modulo-3-5.html">Próximo módulo →</a> </div> </div> </section> </main> </div> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>IA Local Masterclass · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a></p> </div> </footer> <script> function toggleTopic(button){const t=button.closest('.topic-item');const e=t.querySelector('.topic-explanation');const c=button.closest('.bg-dark-800');if(c){c.querySelectorAll('.topic-explanation.active').forEach(x=>{if(x!==e)x.classList.remove('active')})}e.classList.toggle('active');const ex=e.classList.contains('active');button.setAttribute('aria-expanded',ex?'true':'false')}
     const themeToggle=document.getElementById('theme-toggle');const di=document.getElementById('theme-toggle-dark-icon');const li=document.getElementById('theme-toggle-light-icon');const root=document.documentElement;
     function syncIcons(){if(root.classList.contains('dark')){li.classList.remove('hidden');di.classList.add('hidden')}else{di.classList.remove('hidden');li.classList.add('hidden')}}
     syncIcons();
     if(themeToggle){themeToggle.addEventListener('click',()=>{root.classList.toggle('dark');localStorage.setItem('theme',root.classList.contains('dark')?'dark':'light');try{var pr=JSON.parse(localStorage.getItem('ARCKHÉ.prefs')||'{}');pr.theme=root.classList.contains('dark')?'ARCKHÉ-dark':'claro';localStorage.setItem('ARCKHÉ.prefs',JSON.stringify(pr));}catch(e){}syncIcons();})}
     function openModal(id){const m=document.getElementById(id);if(m){m.classList.remove('hidden');document.body.style.overflow='hidden'}}
     function closeModal(){document.querySelectorAll('.modal').forEach(m=>m.classList.add('hidden'));document.body.style.overflow='auto'}
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-  </script>
-<script src="../../assets/learn.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded',function(){
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()}); </script> <script src="../../assets/learn.js"></script> <script> document.addEventListener('DOMContentLoaded',function(){
       if(window.ARCKHÉ&&typeof ARCKHÉ.init==='function'){
         ARCKHÉ.init();
-        if(ARCKHÉ.registerCheck){ARCKHÉ.registerCheck('modulo-3-4#q1',{answer:1,explain:{0:'Nêo — temperatura alta aumenta a aleatoriedade. SQL ficaria diferente a cada execuçêo e mais propenso a erro.',1:'Isso. Temperatura baixa torna a saída determinística e reproduzível — ideal para código e SQL que precisam ser sempre corretos.',2:'Nêo. Aumentar a janela de contexto nêo melhora a precisêo por si só; só permite ler mais texto de uma vez (e gasta mais memória).'}});}
+        if(ARCKHÉ.registerCheck){ARCKHÉ.registerCheck('modulo-3-4#q1',{answer:1,explain:{0:'Não — temperatura alta aumenta a aleatoriedade. SQL ficaria diferente a cada execução e mais propenso a erro.',1:'Isso. Temperatura baixa torna a saída determinística e reproduzível — ideal para código e SQL que precisam ser sempre corretos.',2:'Não. Aumentar a janela de contexto não melhora a precisão por si só; só permite ler mais texto de uma vez (e gasta mais memória).'}});}
       }
-    });
-  </script>
-</body>
-</html>
+    }); </script> </body> </html> 

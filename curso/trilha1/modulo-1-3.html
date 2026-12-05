@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="local-ai" name="ARCKHÉ-course"/>
-<title>1.3 Local é mais burro/lento? | IA Local Masterclass</title>
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="local-ai" name="ARCKHÉ-course"> <title>1.3 Local é mais burro/lento? | IA Local Masterclass</title> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -33,16 +54,7 @@
       var ACC = { emerald:[152,76,45], blue:[217,91,60], purple:[258,90,66], amber:[38,92,50], teal:[174,72,41], rose:[350,89,60] };
       var a = ACC[p.accent]||ACC.emerald; s.setProperty('--accent-h',a[0]+''); s.setProperty('--accent-s',a[1]+'%'); s.setProperty('--accent-l',a[2]+'%'); s.setProperty('--accent','hsl('+a[0]+' '+a[1]+'% '+a[2]+'%)');
     } catch(err){ try{ document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; }catch(e){} }
-  })();
-  </script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="../../assets/learn.css" rel="stylesheet"/>
-<script data-ARCKHÉ-manifest="" type="application/json">
-  {
+  })(); </script> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <link href="../../assets/learn.css" rel="stylesheet"> <script data-arckhé-manifest="" type="application/json"> {
     "course": "local-ai",
     "tracks": [
       { "n": "1", "title": "Fundamentos", "modules": [
@@ -57,10 +69,10 @@
         { "id": "2-3", "title": "Sistema operacional, drivers e base", "topics": 6, "href": "curso/trilha2/modulo-2-3.html" },
         { "id": "2-4", "title": "Rede privada com Tailscale", "topics": 6, "href": "curso/trilha2/modulo-2-4.html" }
       ]},
-      { "n": "3", "title": "Instalaçêo & Técnicas", "modules": [
+      { "n": "3", "title": "Instalação & Técnicas", "modules": [
         { "id": "3-1", "title": "Primeiro modelo rodando: Ollama", "topics": 6, "href": "curso/trilha3/modulo-3-1.html" },
         { "id": "3-2", "title": "Interface tipo ChatGPT: Open WebUI & LM Studio", "topics": 6, "href": "curso/trilha3/modulo-3-2.html" },
-        { "id": "3-3", "title": "Escolhendo e baixando o modelo certo: GGUF e quantizaçêo", "topics": 6, "href": "curso/trilha3/modulo-3-3.html" },
+        { "id": "3-3", "title": "Escolhendo e baixando o modelo certo: GGUF e quantização", "topics": 6, "href": "curso/trilha3/modulo-3-3.html" },
         { "id": "3-4", "title": "Parâmetros e qualidade: contexto, temperatura, offload", "topics": 6, "href": "curso/trilha3/modulo-3-4.html" },
         { "id": "3-5", "title": "Servindo via API local compatível com OpenAI", "topics": 6, "href": "curso/trilha3/modulo-3-5.html" },
         { "id": "3-6", "title": "Embeddings, memória & RAG básico", "topics": 6, "href": "curso/trilha3/modulo-3-6.html" }
@@ -74,582 +86,16 @@
         { "id": "4-6", "title": "Performance, escala & troubleshooting", "topics": 6, "href": "curso/trilha4/modulo-4-6.html" }
       ]}
     ]
-  }
-  </script>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5,150,105,0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5,150,105,0.25); }
-    html:not(.dark) .hover\:bg-emerald-500\/30:hover { background-color: rgba(5,150,105,0.18); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/arckhe-/curso/trilha1/modulo-1-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/arckhe-/en/curso/trilha1/modulo-1-3.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/arckhe-/es/curso/trilha1/modulo-1-3.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha1/modulo-1-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha1/modulo-1-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:bg-dark-800 focus:rounded-lg" href="#conteudo">Pular para o conteúdo</a>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🖥️</span>
-<span class="font-bold text-lg hidden sm:inline">IA Local Masterclass</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Hardware</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Instalaçêo</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a>
-<button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav aria-label="Trilha de navegaçêo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-emerald-400" href="../../index.html">Início</a><span>/</span>
-<a class="hover:text-emerald-400" href="index.html">Fundamentos</a><span>/</span>
-<span class="text-emerald-400">Módulo 1.3</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.3</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🐘 Local é mais burro/lento? O elefante na sala</h1>
-<p class="text-lg text-neutral-300 max-w-3xl">Tem um elefante no meio da sala e ninguém quer encarar: <strong class="text-neutral-100">sim, hoje muitos modelos locais sêo mais simples e mais lentos que o topo da nuvem.</strong> Este módulo nêo foge disso — encara a objeçêo de frente, mostra por que a distância está caindo rápido, e ensina a calibrar a expectativa por caso de uso. Honestidade primeiro; entusiasmo depois.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">~35</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Teoria</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid lg:grid-cols-[230px_1fr] gap-8">
-<!-- TOC -->
-<aside class="hidden lg:block">
-<nav aria-label="Índice da página" class="sticky top-24 self-start" data-ARCKHÉ-toc="">
-<p class="text-xs text-neutral-400 mb-2 uppercase tracking-wide">Seçêo <span class="ARCKHÉ-toc-pos" data-ARCKHÉ-section-counter="">1</span> de 6</p>
-<ol class="space-y-1 text-sm">
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-1">1. A objeçêo honesta</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-2">2. A distância está caindo</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-3">3. O triângulo de trade-offs</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-4">4. O ciclo de hardware mudou</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-5">5. Como ler benchmarks</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-6">6. Calibrando por caso de uso</a></li>
-</ol>
-<div aria-label="Progresso do módulo 1.3" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter mt-6 pt-4 border-t border-dark-600" data-ARCKHÉ-meter="modulo:1-3" role="progressbar">
-<div class="flex items-center justify-between mb-1"><span class="text-xs text-neutral-400">Módulo</span><span class="text-xs text-emerald-400 font-bold" data-ARCKHÉ-meter-pct="">0%</span></div>
-<div class="ARCKHÉ-bar h-1.5 rounded-full bg-dark-700 overflow-hidden"><div class="ARCKHÉ-bar__fill h-full bg-emerald-500" data-ARCKHÉ-meter-fill="" style="width:0%"></div></div>
-<p class="text-[11px] text-neutral-500 mt-1"><span data-ARCKHÉ-meter-frac="">0 de 6</span></p>
-</div>
-</nav>
-</aside>
-<main class="ARCKHÉ-prose min-w-0" id="conteudo">
-<h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2>
-<!-- TÓPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-module="1-3" data-ARCKHÉ-topic="modulo-1-3#topico-1" data-ARCKHÉ-track="1" id="topico-1" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">🗣️ A objeçêo honesta</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-3-t1-p1">Vamos encarar o elefante antes de qualquer entusiasmo: <strong class="text-emerald-400">se você pegar o modelo aberto mais forte que cabe num laptop e comparar com o topo de linha da nuvem (Opus, GPT ou Gemini no melhor que têm), o modelo da nuvem ainda vence em raciocínio difícil — e responde mais rápido.</strong> Negar isso seria vender ilusêo. A boa notícia é que essa frase tem três asteriscos que mudam tudo.</p>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">⚖️</span> A comparaçêo justa (e a injusta)</h3>
-<p class="text-neutral-300 text-sm mb-3">Quase toda decepçêo com IA local nasce de uma comparaçêo injusta: rodar um modelo de 7B no notebook e esperar que ele pense como um modelo de fronteira que ocupa centenas de gigabytes num data center. Sêo pesos de categorias diferentes.</p>
-<p class="text-neutral-300 text-sm">A pergunta certa nêo é "o local empata com o topo?" — é <strong class="text-blue-300">"o local é bom o suficiente para ESTA tarefa?"</strong>. Para a maioria das tarefas do dia a dia, a resposta surpreende.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Onde o local ainda perde</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Raciocínio de várias etapas em problemas realmente difíceis</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Velocidade bruta (tokens/s) num hardware modesto</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Conhecimento de mundo enciclopédico no menor tamanho</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Código complexo de produçêo em uma só tacada</span></li>
-</ul>
-</div>
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Onde o local já entrega</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Resumir, reescrever, traduzir, classificar texto</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Rascunhos, e-mails, brainstorm, extraçêo de dados</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Embeddings e busca semântica (RAG) sobre seus arquivos</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tarefas repetidas em volume — onde 24/7 ilimitado ganha</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-<p class="text-neutral-300 text-sm">Nêo trate "burro" e "lento" como verdades fixas — sêo <strong>relativos ao tamanho do modelo, à quantizaçêo e ao seu hardware</strong>. Um mesmo modelo pode parecer lerdo no notebook e voar numa GPU. Reserve o julgamento até ter testado na sua máquina, na sua tarefa.</p>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6">
-<p class="text-sm font-semibold text-neutral-200 mb-3">Conceitos-chave</p>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Comparaçêo</div><div class="text-xs text-neutral-400">justa por tarefa</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">"Burro"</div><div class="text-xs text-neutral-400">é relativo</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Topo cloud</div><div class="text-xs text-neutral-400">ainda lidera o pico</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Bom o bastante</div><div class="text-xs text-neutral-400">cobre a maioria</div></div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-3#topico-2" id="topico-2" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">📈 ...mas a distância está caindo rápido</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-3-t2-p1">O elefante está encolhendo. O que era "fronteira fechada" há um ano hoje aparece num <strong class="text-emerald-400">modelo aberto que você baixa de graça</strong>. Famílias como <strong class="text-emerald-400">Qwen</strong> (Alibaba), <strong class="text-emerald-400">Llama</strong> (Meta), <strong class="text-emerald-400">DeepSeek</strong>, <strong class="text-emerald-400">GLM</strong> (Zhipu/Z.ai) e <strong class="text-emerald-400">Gemma</strong> (Google) sobem de qualidade a cada geraçêo — e a distância para o topo fechado diminui mês a mês.</p>
-<div class="space-y-6 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-neutral-100 mb-1">O que era fronteira vira aberto</h4>
-<p class="text-neutral-300 text-sm">Capacidades que só existiam no topo pago (raciocínio passo a passo, contexto longo, código) chegam a versões abertas — DeepSeek-V3/R1, Qwen3, Llama 3.x, GLM-4.x — meses depois, nêo anos.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-neutral-100 mb-1">Pequenos ficando espertos</h4>
-<p class="text-neutral-300 text-sm">Modelos de 3B a 8B (Gemma, Qwen, Phi) hoje fazem o que pedia 30B há pouco tempo. "Pequeno" deixou de ser sinônimo de "inútil".</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-neutral-100 mb-1">"Bom o suficiente" já chegou</h4>
-<p class="text-neutral-300 text-sm">Para a maioria das tarefas reais, a diferença com o topo pago virou imperceptível — e o que falta em pico de inteligência, o local compensa em privacidade, custo e disponibilidade.</p>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-<p class="text-neutral-300 text-sm">A foto de hoje nêo é o filme. Um modelo que te decepcionou há seis meses pode ter ganhado uma nova versêo bem melhor. Vale <strong>re-testar periodicamente</strong> — a curva de melhoria dos abertos é íngreme e contínua.</p>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6">
-<p class="text-sm font-semibold text-neutral-200 mb-3">Conceitos-chave</p>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Gap</div><div class="text-xs text-neutral-400">caindo mês a mês</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Abertos</div><div class="text-xs text-neutral-400">Qwen, Llama, GLM</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Pequenos</div><div class="text-xs text-neutral-400">cada vez mais fortes</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Re-teste</div><div class="text-xs text-neutral-400">a foto muda rápido</div></div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-3#topico-3" id="topico-3" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">🔺 O triângulo: inteligência × velocidade × custo</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-3-t3-p1">Existe um triângulo de ferro em IA: <strong class="text-emerald-400">inteligência, velocidade e custo</strong>. Você raramente leva os três no máximo ao mesmo tempo — na prática, escolhe dois. O detalhe que muda o jogo: <strong class="text-emerald-400">rodar local reescreve o vértice do custo</strong>, e isso reposiciona toda a decisêo.</p>
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="Triângulo de trade-offs com três vértices, inteligência no topo, velocidade embaixo à esquerda e custo embaixo à direita; você escolhe dois de cada vez, e rodar local move o vértice do custo para perto de zero" class="w-full h-auto" role="img" viewbox="0 0 1000 300">
-<defs>
-<lineargradient id="m13-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient>
-<filter height="180%" id="m13-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m13-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern>
-</defs>
-<rect fill="url(#m13-grid)" height="300" width="1000" x="0" y="0"></rect>
-<polygon fill="#0e2018" opacity="0.92" points="500,46 150,250 850,250" stroke="url(#m13-grad)" stroke-width="2.5"></polygon>
-<g filter="url(#m13-glow)">
-<circle cx="500" cy="46" fill="#34d399" r="9"></circle>
-<circle cx="150" cy="250" fill="#34d399" r="9"></circle>
-<circle cx="850" cy="250" fill="#34d399" r="9"></circle>
-</g>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="19" font-weight="700" text-anchor="middle" x="500" y="30">Inteligência</text>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="19" font-weight="700" text-anchor="middle" x="150" y="278">Velocidade</text>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="19" font-weight="700" text-anchor="middle" x="850" y="278">Custo baixo</text>
-<g font-family="Inter,sans-serif" font-size="12.5">
-<text fill="#9fe6c8" text-anchor="middle" x="318" y="150">topo da nuvem:</text>
-<text fill="#9fe6c8" text-anchor="middle" x="318" y="168">esperto e rápido, $$$</text>
-<text fill="#9fe6c8" text-anchor="middle" x="682" y="150">local grande:</text>
-<text fill="#9fe6c8" text-anchor="middle" x="682" y="168">esperto e barato, lento</text>
-<text fill="#9fe6c8" text-anchor="middle" x="500" y="244">local pequeno: rápido e barato, simples</text>
-</g>
-<text fill="#697B93" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="500" y="180">Escolha 2</text>
-</svg>
-</div>
-<p class="text-sm text-neutral-400 mb-6">Leia o triângulo assim: cada lado liga dois vértices que você consegue maximizar juntos — e o terceiro é o que você abre mêo. <strong class="text-neutral-200">Local nêo quebra a regra</strong>, mas derruba o custo a quase zero, entêo sobra orçamento para trocar entre "rápido e simples" (modelo pequeno) e "esperto e lento" (modelo grande) sem pagar pedágio por uso.</p>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-<div class="bg-dark-800 rounded-xl p-5 border border-dark-600">
-<div class="text-emerald-400 font-bold mb-1">Esperto + rápido</div>
-<p class="text-neutral-400 text-sm">Sacrifica custo. É o topo pago da nuvem — você paga por token, e em escala isso pesa.</p>
-</div>
-<div class="bg-dark-800 rounded-xl p-5 border border-dark-600">
-<div class="text-emerald-400 font-bold mb-1">Esperto + barato</div>
-<p class="text-neutral-400 text-sm">Sacrifica velocidade. Modelo grande local num hardware modesto: ótimo resultado, porém devagar.</p>
-</div>
-<div class="bg-dark-800 rounded-xl p-5 border border-dark-600">
-<div class="text-emerald-400 font-bold mb-1">Rápido + barato</div>
-<p class="text-neutral-400 text-sm">Sacrifica pico de inteligência. Modelo pequeno local: voa, custa quase nada, resolve o trivial.</p>
-</div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">🔓</span> Por que isso muda a economia</h3>
-<p class="text-neutral-300 text-sm">Quando o custo por uso vai a zero, decisões que eram caras viram triviais: rodar o modelo grande "à noite, sem pressa" para tarefas pesadas, e o pequeno "na hora" para o resto. A nuvem te força a otimizar cada chamada; o local te deixa <strong>desperdiçar inteligência de graça</strong> — e isso é uma liberdade enorme.</p>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6">
-<p class="text-sm font-semibold text-neutral-200 mb-3">Conceitos-chave</p>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Triângulo</div><div class="text-xs text-neutral-400">escolha 2 de 3</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Inteligência</div><div class="text-xs text-neutral-400">tamanho do modelo</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Velocidade</div><div class="text-xs text-neutral-400">hardware + tamanho</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Custo local</div><div class="text-xs text-neutral-400">quase zero</div></div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-3#topico-4" id="topico-4" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">🪜 O ciclo de hardware mudou</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-3-t4-p1">Antigamente a regra era cruel: seu hardware ficava obsoleto em 2-3 anos e nêo tinha jeito. Em IA local, <strong class="text-emerald-400">o sentido se inverteu</strong>. Em vez de só o hardware envelhecer, os <em>modelos</em> ficam mais eficientes — e fazem uma máquina de 5 anos atrás voltar a rodar coisa útil. É uma escada de eficiência que sobe sozinha.</p>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> Novo aqui?</h3>
-<p class="text-neutral-300 text-sm"><strong>"Quantizaçêo"</strong> é encolher os pesos do modelo (de alta para baixa precisêo) para caber em menos memória — você perde um tiquinho de qualidade e ganha muito tamanho. <strong>"Distilaçêo"</strong> é treinar um modelo pequeno para imitar um grande, herdando boa parte da capacidade num pacote leve. Os dois é que fazem hardware antigo render de novo.</p>
-</div>
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="Escada de eficiência: um hardware antigo à esquerda sobe degraus de eficiência — quantizaçêo, modelos menores e distilaçêo — até voltar a rodar tarefas úteis no topo à direita" class="w-full h-auto" role="img" viewbox="0 0 1000 300">
-<defs>
-<lineargradient id="m13-step" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient>
-<filter height="180%" id="m13-stepglow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m13-stepgrid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern>
-<marker id="m13-up" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker>
-</defs>
-<rect fill="url(#m13-stepgrid)" height="300" width="1000" x="0" y="0"></rect>
-<!-- degraus ascendentes -->
-<g fill="#0e2018" stroke="url(#m13-step)" stroke-width="2">
-<rect height="54" rx="10" width="150" x="60" y="214"></rect>
-<rect height="98" rx="10" width="150" x="270" y="170"></rect>
-<rect height="142" rx="10" width="150" x="480" y="126"></rect>
-<rect height="186" rx="10" width="150" x="690" y="82"></rect>
-</g>
-<!-- topo: roda de novo -->
-<g filter="url(#m13-stepglow)"><rect fill="#0e2018" height="44" rx="12" stroke="url(#m13-step)" stroke-width="2.5" width="250" x="690" y="30"></rect></g>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="815" y="58">Roda coisa útil de novo ✓</text>
-<!-- setas de subida -->
-<g fill="none" opacity="0.7" stroke="#34d399" stroke-width="2">
-<path d="M215,224 C245,224 245,196 268,196" marker-end="url(#m13-up)"></path>
-<path d="M425,180 C455,180 455,152 478,152" marker-end="url(#m13-up)"></path>
-<path d="M635,136 C665,136 665,100 688,100" marker-end="url(#m13-up)"></path>
-</g>
-<!-- rótulos dos degraus -->
-<g font-family="Inter,sans-serif" text-anchor="middle">
-<text fill="#9fe6c8" font-size="13" font-weight="700" x="135" y="238">Hardware</text>
-<text fill="#9fe6c8" font-size="11" x="135" y="255">de 5 anos atrás</text>
-<text fill="#9fe6c8" font-size="13" font-weight="700" x="345" y="200">+ Quantizaçêo</text>
-<text fill="#9fe6c8" font-size="11" x="345" y="217">Q4/Q5: cabe em menos RAM</text>
-<text fill="#9fe6c8" font-size="13" font-weight="700" x="555" y="156">+ Modelos menores</text>
-<text fill="#9fe6c8" font-size="11" x="555" y="173">Gemma, Qwen, Phi 3-8B</text>
-<text fill="#9fe6c8" font-size="13" font-weight="700" x="765" y="112">+ Distilaçêo</text>
-<text fill="#9fe6c8" font-size="11" x="765" y="129">pequeno imita o grande</text>
-</g>
-</svg>
-</div>
-<p class="text-sm text-neutral-400 mb-6">Leia a escada da esquerda para a direita: a mesma <strong class="text-neutral-200">máquina antiga</strong> sobe degraus de eficiência — quantizaçêo, modelos menores, distilaçêo — e chega lá em cima <strong class="text-neutral-200">rodando coisa útil de novo</strong>. Cada melhoria de software é um degrau que você ganha sem trocar de hardware.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Ciclo antigo</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Hardware obsoletava em 2-3 anos</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Software exigia cada vez MAIS da máquina</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Única saída: comprar peça nova</span></li>
-</ul>
-</div>
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Ciclo da IA local</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Modelos ficam mais eficientes a cada geraçêo</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Mesma máquina roda modelos melhores com o tempo</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Você atualiza baixando um arquivo, nêo trocando peça</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6">
-<p class="text-sm font-semibold text-neutral-200 mb-3">Conceitos-chave</p>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Inversêo</div><div class="text-xs text-neutral-400">software te ajuda</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Quantizaçêo</div><div class="text-xs text-neutral-400">cabe em menos RAM</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Distilaçêo</div><div class="text-xs text-neutral-400">pequeno imita grande</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Hardware</div><div class="text-xs text-neutral-400">dura mais</div></div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-3#topico-5" id="topico-5" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">📊 Benchmarks: como ler sem se enganar</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-3-t5-p1">Toda planilha de "modelo X bate modelo Y" sai de benchmarks. Eles ajudam a comparar, mas <strong class="text-emerald-400">um número bonito numa tabela nêo garante que o modelo é bom na SUA tarefa</strong>. Saber ler benchmark com ceticismo é o que separa quem escolhe bem de quem cai em marketing.</p>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> Novo aqui?</h3>
-<p class="text-neutral-300 text-sm"><strong>"Benchmark"</strong> é um teste padronizado que mede a capacidade de um modelo numa habilidade. Os famosos: <strong>MMLU</strong> (conhecimento geral em múltipla escolha), <strong>GPQA</strong> (perguntas científicas difíceis), <strong>HumanEval</strong> (escrever código), <strong>GSM8K</strong> (matemática). Cada um vira uma porcentagem — e é aí que mora o perigo.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Armadilhas comuns</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><strong>Contaminaçêo:</strong> o modelo já viu as respostas do teste no treino → nota inflada</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><strong>Cherry-pick:</strong> mostram só os benchmarks em que ganham</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><strong>0,5% de diferença:</strong> ruído, nêo superioridade real</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Comparar quantizações diferentes como se fossem o "mesmo" modelo</span></li>
-</ul>
-</div>
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Como ler direito</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Use o benchmark para <strong>filtrar candidatos</strong>, nêo para decidir</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>O teste que importa é o <strong>seu</strong>: rode na sua tarefa real</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Prefira avaliações abertas e comunitárias (arenas de votos cegos)</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Compare na mesma quantizaçêo e no mesmo prompt</span></li>
-</ul>
-</div>
-</div>
-<!-- COPY-RUN: prompt-padrêo para comparar dois modelos -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-2 flex items-center"><span class="mr-2">⌨️</span> Exemplo prático: seu "mini-benchmark" pessoal</h3>
-<p class="text-neutral-400 text-sm mb-3"><strong>Objetivo:</strong> comparar dois modelos na MESMA tarefa, com o MESMO prompt — o único benchmark que conta de verdade é o da sua tarefa. (Você roda isto na Trilha 3; aqui é só para ver a ideia.)</p>
-<div class="font-mono text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto mb-3">
-<div class="text-neutral-500"># abra o modelo A e cole o prompt-padrêo</div>
-<div>ollama run qwen2.5:7b</div>
-<div class="text-neutral-500 mt-2"># depois abra o modelo B e cole o MESMO prompt</div>
-<div>ollama run llama3.1:8b</div>
-<div class="text-neutral-500 mt-3"># prompt-padrêo (idêntico nos dois):</div>
-<div class="mt-1">Resuma o texto abaixo em exatamente 3 bullets,</div>
-<div>cada um com no máximo 15 palavras, sem inventar fatos:</div>
-<div>"""</div>
-<div>&lt;cole aqui um texto seu de ~300 palavras&gt;</div>
-<div>"""</div>
-</div>
-<p class="text-neutral-400 text-sm"><strong>Como verificar:</strong> compare lado a lado — qual seguiu a regra dos 3 bullets e do limite de palavras? Qual inventou fato? Qual foi mais rápido? <span class="font-mono text-emerald-400">Esse</span> é o resultado que decide, nêo a porcentagem da tabela.</p>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6">
-<p class="text-sm font-semibold text-neutral-200 mb-3">Conceitos-chave</p>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Benchmark</div><div class="text-xs text-neutral-400">teste padronizado</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Contaminaçêo</div><div class="text-xs text-neutral-400">viu o gabarito</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Cherry-pick</div><div class="text-xs text-neutral-400">só o que ganha</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Seu teste</div><div class="text-xs text-neutral-400">é o que vale</div></div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-3#topico-6" id="topico-6" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">🎚️ Calibrando expectativa por caso de uso</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m1-3-t6-p1">Aqui está a síntese prática do módulo: <strong class="text-emerald-400">a pergunta nêo é "local é bom?", é "local é bom para ISTO?"</strong>. Algumas tarefas rodam ótimo na sua máquina hoje; outras ainda pedem o topo da nuvem. A tabela abaixo é o seu mapa de calibraçêo.</p>
-<!-- TABELA MONO: tarefa → viável local? -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-3 flex items-center"><span class="mr-2">🗂️</span> Tarefa → viável local?</h3>
-<div class="font-mono text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto">
-<div class="text-neutral-500">tarefa                         viável local?   faixa sugerida</div>
-<div class="text-neutral-500">────────────────────────────────────────────────────────────</div>
-<div>resumir / reescrever texto     <span class="text-emerald-400">sim ✓✓✓</span>       3-8B Q4</div>
-<div>traduzir                       <span class="text-emerald-400">sim ✓✓✓</span>       7-14B Q4</div>
-<div>classificar / extrair dados    <span class="text-emerald-400">sim ✓✓✓</span>       3-8B Q4</div>
-<div>embeddings / busca (RAG)       <span class="text-emerald-400">sim ✓✓✓</span>       modelo de embed</div>
-<div>chat geral / rascunhos         <span class="text-emerald-400">sim ✓✓</span>        7-14B Q4</div>
-<div>código simples / scripts       <span class="text-emerald-400">sim ✓✓</span>        14-32B Q4</div>
-<div>raciocínio matemático médio    <span class="text-yellow-400">depende ~</span>      32B+ ou nuvem</div>
-<div>código complexo de produçêo    <span class="text-yellow-400">depende ~</span>      grande ou nuvem</div>
-<div>pesquisa de ponta / SOTA       <span class="text-red-400">hoje nêo ✗</span>    topo da nuvem</div>
-</div>
-<p class="text-neutral-500 text-xs mt-3">✓✓✓ ótimo já com hardware modesto · ~ pede modelo grande/hardware forte · ✗ ainda é território do topo pago. (Faixas em bilhões de parâmetros; quantizaçêo Q4 detalhada na Trilha 1.4 e 3.3.)</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Mande pro local</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tudo que é privado e sensível (jurídico, saúde, pessoal)</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tudo que roda em volume / 24/7 (custo zero ganha)</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tarefas "bem definidas": resumo, classificaçêo, extraçêo</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Por ora, chame a nuvem</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Pico absoluto de raciocínio em problema novo e difícil</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Uso raro e esporádico sem hardware adequado</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Código grande de produçêo que precisa acertar de primeira</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-<p class="text-neutral-300 text-sm">Nêo é "local OU nuvem" — é <strong>local por padrêo, nuvem por exceçêo</strong>. Comece tudo no local; só escale para a nuvem quando a tarefa realmente exigir o pico. Com o tempo, a coluna "depende" vai virando "sim" — porque os modelos melhoram e a sua máquina nêo muda.</p>
-</div>
-<!-- CHECAGEM LEVE -->
-<div class="ARCKHÉ-check mb-6 bg-dark-800 border border-dark-600 rounded-xl p-6" data-ARCKHÉ-check="modulo-1-3#q1">
-<p class="font-medium mb-4">Auto-checagem (opcional): qual é a forma mais honesta de avaliar se um modelo local serve para você?</p>
-<div class="ARCKHÉ-check-options space-y-2">
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="0" type="button">A) Olhar a porcentagem de MMLU mais alta na tabela do fabricante e escolher</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">B) Rodar a SUA tarefa real com um prompt-padrêo e comparar candidatos lado a lado</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="2" type="button">C) Assumir que, por ser local, ele empata com o topo da nuvem em tudo</button>
-</div>
-<div aria-live="polite" class="mt-4 text-sm" data-ARCKHÉ-check-feedback="" role="status"></div>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6">
-<p class="text-sm font-semibold text-neutral-200 mb-3">Conceitos-chave</p>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Por tarefa</div><div class="text-xs text-neutral-400">nêo no geral</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Local default</div><div class="text-xs text-neutral-400">nuvem exceçêo</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Bem definido</div><div class="text-xs text-neutral-400">vai pro local</div></div>
-<div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">"Depende"</div><div class="text-xs text-neutral-400">vira "sim" com o tempo</div></div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span>
-</button>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do módulo</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">O elefante é real — e relativo</strong><span class="text-neutral-400"> — sim, o topo da nuvem ainda lidera o pico; mas "burro/lento" depende de tamanho, quantizaçêo e hardware.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">A distância está caindo rápido</strong><span class="text-neutral-400"> — Qwen, Llama, DeepSeek, GLM e Gemma trazem o que era fronteira para o aberto.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">O triângulo e o ciclo mudaram</strong><span class="text-neutral-400"> — local zera o custo; software eficiente faz hardware antigo render de novo.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">Calibre por caso de uso</strong><span class="text-neutral-400"> — benchmark filtra; o teste da SUA tarefa decide. Local por padrêo, nuvem por exceçêo.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-emerald-400 mb-2">Próximo módulo:</h3>
-<p class="text-neutral-300">1.4 — Anatomia de um LLM local</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-1-2.html">← Módulo anterior</a>
-<a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-4.html">Próximo módulo →</a>
-</div>
-</div>
-</section>
-</main>
-</div>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>IA Local Masterclass · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    function toggleTopic(button){const t=button.closest('.topic-item');const e=t.querySelector('.topic-explanation');const c=button.closest('.bg-dark-800');if(c){c.querySelectorAll('.topic-explanation.active').forEach(x=>{if(x!==e)x.classList.remove('active')})}e.classList.toggle('active');const ex=e.classList.contains('active');button.setAttribute('aria-expanded',ex?'true':'false')}
+  } </script> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .hover\:bg-emerald-500\/30:hover{background-color:rgba(5,150,105,.18)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/curso/trilha1/modulo-1-3.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/en/curso/trilha1/modulo-1-3.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/es/curso/trilha1/modulo-1-3.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha1/modulo-1-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha1/modulo-1-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:bg-dark-800 focus:rounded-lg" href="#conteudo">Pular para o conteúdo</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🖥️</span> <span class="font-bold text-lg hidden sm:inline">IA Local Masterclass</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Hardware</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Instalação</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Avançado</span></a> <button aria-label="Alternar tema" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav aria-label="Trilha de navegação" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-emerald-400" href="../../index.html">Início</a><span>/</span> <a class="hover:text-emerald-400" href="index.html">Fundamentos</a><span>/</span> <span class="text-emerald-400">Módulo 1.3</span> </div> </nav> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.3</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🐘 Local é mais burro/lento? O elefante na sala</h1> <p class="text-lg text-neutral-300 max-w-3xl">Tem um elefante no meio da sala e ninguém quer encarar: <strong class="text-neutral-100">sim, hoje muitos modelos locais são mais simples e mais lentos que o topo da nuvem.</strong> Este módulo não foge disso — encara a objeção de frente, mostra por que a distância está caindo rápido, e ensina a calibrar a expectativa por caso de uso. Honestidade primeiro; entusiasmo depois.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">~35</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Teoria</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid lg:grid-cols-[230px_1fr] gap-8"> <aside class="hidden lg:block"> <nav aria-label="Índice da página" class="sticky top-24 self-start" data-arckhé-toc=""> <p class="text-xs text-neutral-400 mb-2 uppercase tracking-wide">Seção <span class="ARCKHÉ-toc-pos" data-arckhé-section-counter="">1</span> de 6</p> <ol class="space-y-1 text-sm"> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-1">1. A objeção honesta</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-2">2. A distância está caindo</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-3">3. O triângulo de trade-offs</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-4">4. O ciclo de hardware mudou</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-5">5. Como ler benchmarks</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-emerald-400" href="#topico-6">6. Calibrando por caso de uso</a></li> </ol> <div aria-label="Progresso do módulo 1.3" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter mt-6 pt-4 border-t border-dark-600" data-arckhé-meter="modulo:1-3" role="progressbar"> <div class="flex items-center justify-between mb-1"><span class="text-xs text-neutral-400">Módulo</span><span class="text-xs text-emerald-400 font-bold" data-arckhé-meter-pct="">0%</span></div> <div class="ARCKHÉ-bar h-1.5 rounded-full bg-dark-700 overflow-hidden"><div class="ARCKHÉ-bar__fill h-full bg-emerald-500" data-arckhé-meter-fill="" style="width:0%"></div></div> <p class="text-[11px] text-neutral-500 mt-1"><span data-arckhé-meter-frac="">0 de 6</span></p> </div> </nav> </aside> <main class="ARCKHÉ-prose min-w-0" id="conteudo"> <h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2> <section class="mb-16" data-arckhé-module="1-3" data-arckhé-topic="modulo-1-3#topico-1" data-arckhé-track="1" id="topico-1" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">🗣️ A objeção honesta</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-3-t1-p1">Vamos encarar o elefante antes de qualquer entusiasmo: <strong class="text-emerald-400">se você pegar o modelo aberto mais forte que cabe num laptop e comparar com o topo de linha da nuvem (Opus, GPT ou Gemini no melhor que têm), o modelo da nuvem ainda vence em raciocínio difícil — e responde mais rápido.</strong> Negar isso seria vender ilusão. A boa notícia é que essa frase tem três asteriscos que mudam tudo.</p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">⚖️</span> A comparação justa (e a injusta)</h3> <p class="text-neutral-300 text-sm mb-3">Quase toda decepção com IA local nasce de uma comparação injusta: rodar um modelo de 7B no notebook e esperar que ele pense como um modelo de fronteira que ocupa centenas de gigabytes num data center. São pesos de categorias diferentes.</p> <p class="text-neutral-300 text-sm">A pergunta certa não é "o local empata com o topo?" — é <strong class="text-blue-300">"o local é bom o suficiente para ESTA tarefa?"</strong>. Para a maioria das tarefas do dia a dia, a resposta surpreende.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Onde o local ainda perde</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Raciocínio de várias etapas em problemas realmente difíceis</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Velocidade bruta (tokens/s) num hardware modesto</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Conhecimento de mundo enciclopédico no menor tamanho</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Código complexo de produção em uma só tacada</span></li> </ul> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Onde o local já entrega</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Resumir, reescrever, traduzir, classificar texto</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Rascunhos, e-mails, brainstorm, extração de dados</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Embeddings e busca semântica (RAG) sobre seus arquivos</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tarefas repetidas em volume — onde 24/7 ilimitado ganha</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300 text-sm">Não trate "burro" e "lento" como verdades fixas — são <strong>relativos ao tamanho do modelo, à quantização e ao seu hardware</strong>. Um mesmo modelo pode parecer lerdo no notebook e voar numa GPU. Reserve o julgamento até ter testado na sua máquina, na sua tarefa.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6"> <p class="text-sm font-semibold text-neutral-200 mb-3">Conceitos-chave</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-3"> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Comparação</div><div class="text-xs text-neutral-400">justa por tarefa</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">"Burro"</div><div class="text-xs text-neutral-400">é relativo</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Topo cloud</div><div class="text-xs text-neutral-400">ainda lidera o pico</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Bom o bastante</div><div class="text-xs text-neutral-400">cobre a maioria</div></div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-3#topico-2" id="topico-2" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">📈 ...mas a distância está caindo rápido</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-3-t2-p1">O elefante está encolhendo. O que era "fronteira fechada" há um ano hoje aparece num <strong class="text-emerald-400">modelo aberto que você baixa de graça</strong>. Famílias como <strong class="text-emerald-400">Qwen</strong> (Alibaba), <strong class="text-emerald-400">Llama</strong> (Meta), <strong class="text-emerald-400">DeepSeek</strong>, <strong class="text-emerald-400">GLM</strong> (Zhipu/Z.ai) e <strong class="text-emerald-400">Gemma</strong> (Google) sobem de qualidade a cada geração — e a distância para o topo fechado diminui mês a mês.</p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-neutral-100 mb-1">O que era fronteira vira aberto</h4> <p class="text-neutral-300 text-sm">Capacidades que só existiam no topo pago (raciocínio passo a passo, contexto longo, código) chegam a versões abertas — DeepSeek-V3/R1, Qwen3, Llama 3.x, GLM-4.x — meses depois, não anos.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-neutral-100 mb-1">Pequenos ficando espertos</h4> <p class="text-neutral-300 text-sm">Modelos de 3B a 8B (Gemma, Qwen, Phi) hoje fazem o que pedia 30B há pouco tempo. "Pequeno" deixou de ser sinônimo de "inútil".</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-neutral-100 mb-1">"Bom o suficiente" já chegou</h4> <p class="text-neutral-300 text-sm">Para a maioria das tarefas reais, a diferença com o topo pago virou imperceptível — e o que falta em pico de inteligência, o local compensa em privacidade, custo e disponibilidade.</p> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300 text-sm">A foto de hoje não é o filme. Um modelo que te decepcionou há seis meses pode ter ganhado uma nova versão bem melhor. Vale <strong>re-testar periodicamente</strong> — a curva de melhoria dos abertos é íngreme e contínua.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6"> <p class="text-sm font-semibold text-neutral-200 mb-3">Conceitos-chave</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-3"> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Gap</div><div class="text-xs text-neutral-400">caindo mês a mês</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Abertos</div><div class="text-xs text-neutral-400">Qwen, Llama, GLM</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Pequenos</div><div class="text-xs text-neutral-400">cada vez mais fortes</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Re-teste</div><div class="text-xs text-neutral-400">a foto muda rápido</div></div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-3#topico-3" id="topico-3" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🔺 O triângulo: inteligência × velocidade × custo</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-3-t3-p1">Existe um triângulo de ferro em IA: <strong class="text-emerald-400">inteligência, velocidade e custo</strong>. Você raramente leva os três no máximo ao mesmo tempo — na prática, escolhe dois. O detalhe que muda o jogo: <strong class="text-emerald-400">rodar local reescreve o vértice do custo</strong>, e isso reposiciona toda a decisão.</p> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="Triângulo de trade-offs com três vértices, inteligência no topo, velocidade embaixo à esquerda e custo embaixo à direita; você escolhe dois de cada vez, e rodar local move o vértice do custo para perto de zero" class="w-full h-auto" role="img" viewbox="0 0 1000 300"> <defs> <lineargradient id="m13-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient> <filter height="180%" id="m13-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m13-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern> </defs> <rect fill="url(#m13-grid)" height="300" width="1000" x="0" y="0"></rect> <polygon fill="#0e2018" opacity="0.92" points="500,46 150,250 850,250" stroke="url(#m13-grad)" stroke-width="2.5"></polygon> <g filter="url(#m13-glow)"> <circle cx="500" cy="46" fill="#34d399" r="9"></circle> <circle cx="150" cy="250" fill="#34d399" r="9"></circle> <circle cx="850" cy="250" fill="#34d399" r="9"></circle> </g> <text fill="#34d399" font-family="Inter,sans-serif" font-size="19" font-weight="700" text-anchor="middle" x="500" y="30">Inteligência</text> <text fill="#34d399" font-family="Inter,sans-serif" font-size="19" font-weight="700" text-anchor="middle" x="150" y="278">Velocidade</text> <text fill="#34d399" font-family="Inter,sans-serif" font-size="19" font-weight="700" text-anchor="middle" x="850" y="278">Custo baixo</text> <g font-family="Inter,sans-serif" font-size="12.5"> <text fill="#9fe6c8" text-anchor="middle" x="318" y="150">topo da nuvem:</text> <text fill="#9fe6c8" text-anchor="middle" x="318" y="168">esperto e rápido, $$$</text> <text fill="#9fe6c8" text-anchor="middle" x="682" y="150">local grande:</text> <text fill="#9fe6c8" text-anchor="middle" x="682" y="168">esperto e barato, lento</text> <text fill="#9fe6c8" text-anchor="middle" x="500" y="244">local pequeno: rápido e barato, simples</text> </g> <text fill="#697B93" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="500" y="180">Escolha 2</text> </svg> </div> <p class="text-sm text-neutral-400 mb-6">Leia o triângulo assim: cada lado liga dois vértices que você consegue maximizar juntos — e o terceiro é o que você abre mão. <strong class="text-neutral-200">Local não quebra a regra</strong>, mas derruba o custo a quase zero, então sobra orçamento para trocar entre "rápido e simples" (modelo pequeno) e "esperto e lento" (modelo grande) sem pagar pedágio por uso.</p> <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"> <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"> <div class="text-emerald-400 font-bold mb-1">Esperto + rápido</div> <p class="text-neutral-400 text-sm">Sacrifica custo. É o topo pago da nuvem — você paga por token, e em escala isso pesa.</p> </div> <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"> <div class="text-emerald-400 font-bold mb-1">Esperto + barato</div> <p class="text-neutral-400 text-sm">Sacrifica velocidade. Modelo grande local num hardware modesto: ótimo resultado, porém devagar.</p> </div> <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"> <div class="text-emerald-400 font-bold mb-1">Rápido + barato</div> <p class="text-neutral-400 text-sm">Sacrifica pico de inteligência. Modelo pequeno local: voa, custa quase nada, resolve o trivial.</p> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">🔓</span> Por que isso muda a economia</h3> <p class="text-neutral-300 text-sm">Quando o custo por uso vai a zero, decisões que eram caras viram triviais: rodar o modelo grande "à noite, sem pressa" para tarefas pesadas, e o pequeno "na hora" para o resto. A nuvem te força a otimizar cada chamada; o local te deixa <strong>desperdiçar inteligência de graça</strong> — e isso é uma liberdade enorme.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6"> <p class="text-sm font-semibold text-neutral-200 mb-3">Conceitos-chave</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-3"> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Triângulo</div><div class="text-xs text-neutral-400">escolha 2 de 3</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Inteligência</div><div class="text-xs text-neutral-400">tamanho do modelo</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Velocidade</div><div class="text-xs text-neutral-400">hardware + tamanho</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Custo local</div><div class="text-xs text-neutral-400">quase zero</div></div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-3#topico-4" id="topico-4" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">🪜 O ciclo de hardware mudou</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-3-t4-p1">Antigamente a regra era cruel: seu hardware ficava obsoleto em 2-3 anos e não tinha jeito. Em IA local, <strong class="text-emerald-400">o sentido se inverteu</strong>. Em vez de só o hardware envelhecer, os <em>modelos</em> ficam mais eficientes — e fazem uma máquina de 5 anos atrás voltar a rodar coisa útil. É uma escada de eficiência que sobe sozinha.</p> <div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> Novo aqui?</h3> <p class="text-neutral-300 text-sm"><strong>"Quantização"</strong> é encolher os pesos do modelo (de alta para baixa precisão) para caber em menos memória — você perde um tiquinho de qualidade e ganha muito tamanho. <strong>"Distilação"</strong> é treinar um modelo pequeno para imitar um grande, herdando boa parte da capacidade num pacote leve. Os dois é que fazem hardware antigo render de novo.</p> </div> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="Escada de eficiência: um hardware antigo à esquerda sobe degraus de eficiência — quantização, modelos menores e distilação — até voltar a rodar tarefas úteis no topo à direita" class="w-full h-auto" role="img" viewbox="0 0 1000 300"> <defs> <lineargradient id="m13-step" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient> <filter height="180%" id="m13-stepglow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m13-stepgrid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern> <marker id="m13-up" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker> </defs> <rect fill="url(#m13-stepgrid)" height="300" width="1000" x="0" y="0"></rect> <g fill="#0e2018" stroke="url(#m13-step)" stroke-width="2"> <rect height="54" rx="10" width="150" x="60" y="214"></rect> <rect height="98" rx="10" width="150" x="270" y="170"></rect> <rect height="142" rx="10" width="150" x="480" y="126"></rect> <rect height="186" rx="10" width="150" x="690" y="82"></rect> </g> <g filter="url(#m13-stepglow)"><rect fill="#0e2018" height="44" rx="12" stroke="url(#m13-step)" stroke-width="2.5" width="250" x="690" y="30"></rect></g> <text fill="#34d399" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="815" y="58">Roda coisa útil de novo ✓</text> <g fill="none" opacity="0.7" stroke="#34d399" stroke-width="2"> <path d="M215,224 C245,224 245,196 268,196" marker-end="url(#m13-up)"></path> <path d="M425,180 C455,180 455,152 478,152" marker-end="url(#m13-up)"></path> <path d="M635,136 C665,136 665,100 688,100" marker-end="url(#m13-up)"></path> </g> <g font-family="Inter,sans-serif" text-anchor="middle"> <text fill="#9fe6c8" font-size="13" font-weight="700" x="135" y="238">Hardware</text> <text fill="#9fe6c8" font-size="11" x="135" y="255">de 5 anos atrás</text> <text fill="#9fe6c8" font-size="13" font-weight="700" x="345" y="200">+ Quantização</text> <text fill="#9fe6c8" font-size="11" x="345" y="217">Q4/Q5: cabe em menos RAM</text> <text fill="#9fe6c8" font-size="13" font-weight="700" x="555" y="156">+ Modelos menores</text> <text fill="#9fe6c8" font-size="11" x="555" y="173">Gemma, Qwen, Phi 3-8B</text> <text fill="#9fe6c8" font-size="13" font-weight="700" x="765" y="112">+ Distilação</text> <text fill="#9fe6c8" font-size="11" x="765" y="129">pequeno imita o grande</text> </g> </svg> </div> <p class="text-sm text-neutral-400 mb-6">Leia a escada da esquerda para a direita: a mesma <strong class="text-neutral-200">máquina antiga</strong> sobe degraus de eficiência — quantização, modelos menores, distilação — e chega lá em cima <strong class="text-neutral-200">rodando coisa útil de novo</strong>. Cada melhoria de software é um degrau que você ganha sem trocar de hardware.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Ciclo antigo</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Hardware obsoletava em 2-3 anos</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Software exigia cada vez MAIS da máquina</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Única saída: comprar peça nova</span></li> </ul> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Ciclo da IA local</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Modelos ficam mais eficientes a cada geração</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Mesma máquina roda modelos melhores com o tempo</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Você atualiza baixando um arquivo, não trocando peça</span></li> </ul> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6"> <p class="text-sm font-semibold text-neutral-200 mb-3">Conceitos-chave</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-3"> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Inversão</div><div class="text-xs text-neutral-400">software te ajuda</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Quantização</div><div class="text-xs text-neutral-400">cabe em menos RAM</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Distilação</div><div class="text-xs text-neutral-400">pequeno imita grande</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Hardware</div><div class="text-xs text-neutral-400">dura mais</div></div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-3#topico-5" id="topico-5" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">📊 Benchmarks: como ler sem se enganar</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-3-t5-p1">Toda planilha de "modelo X bate modelo Y" sai de benchmarks. Eles ajudam a comparar, mas <strong class="text-emerald-400">um número bonito numa tabela não garante que o modelo é bom na SUA tarefa</strong>. Saber ler benchmark com ceticismo é o que separa quem escolhe bem de quem cai em marketing.</p> <div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> Novo aqui?</h3> <p class="text-neutral-300 text-sm"><strong>"Benchmark"</strong> é um teste padronizado que mede a capacidade de um modelo numa habilidade. Os famosos: <strong>MMLU</strong> (conhecimento geral em múltipla escolha), <strong>GPQA</strong> (perguntas científicas difíceis), <strong>HumanEval</strong> (escrever código), <strong>GSM8K</strong> (matemática). Cada um vira uma porcentagem — e é aí que mora o perigo.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Armadilhas comuns</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><strong>Contaminação:</strong> o modelo já viu as respostas do teste no treino → nota inflada</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><strong>Cherry-pick:</strong> mostram só os benchmarks em que ganham</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><strong>0,5% de diferença:</strong> ruído, não superioridade real</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Comparar quantizações diferentes como se fossem o "mesmo" modelo</span></li> </ul> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Como ler direito</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Use o benchmark para <strong>filtrar candidatos</strong>, não para decidir</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>O teste que importa é o <strong>seu</strong>: rode na sua tarefa real</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Prefira avaliações abertas e comunitárias (arenas de votos cegos)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Compare na mesma quantização e no mesmo prompt</span></li> </ul> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-2 flex items-center"><span class="mr-2">⌨️</span> Exemplo prático: seu "mini-benchmark" pessoal</h3> <p class="text-neutral-400 text-sm mb-3"><strong>Objetivo:</strong> comparar dois modelos na MESMA tarefa, com o MESMO prompt — o único benchmark que conta de verdade é o da sua tarefa. (Você roda isto na Trilha 3; aqui é só para ver a ideia.)</p> <div class="font-mono text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto mb-3"> <div class="text-neutral-500"># abra o modelo A e cole o prompt-padrão</div> <div>ollama run qwen2.5:7b</div> <div class="text-neutral-500 mt-2"># depois abra o modelo B e cole o MESMO prompt</div> <div>ollama run llama3.1:8b</div> <div class="text-neutral-500 mt-3"># prompt-padrão (idêntico nos dois):</div> <div class="mt-1">Resuma o texto abaixo em exatamente 3 bullets,</div> <div>cada um com no máximo 15 palavras, sem inventar fatos:</div> <div>"""</div> <div>&lt;cole aqui um texto seu de ~300 palavras&gt;</div> <div>"""</div> </div> <p class="text-neutral-400 text-sm"><strong>Como verificar:</strong> compare lado a lado — qual seguiu a regra dos 3 bullets e do limite de palavras? Qual inventou fato? Qual foi mais rápido? <span class="font-mono text-emerald-400">Esse</span> é o resultado que decide, não a porcentagem da tabela.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6"> <p class="text-sm font-semibold text-neutral-200 mb-3">Conceitos-chave</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-3"> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Benchmark</div><div class="text-xs text-neutral-400">teste padronizado</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Contaminação</div><div class="text-xs text-neutral-400">viu o gabarito</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Cherry-pick</div><div class="text-xs text-neutral-400">só o que ganha</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Seu teste</div><div class="text-xs text-neutral-400">é o que vale</div></div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-3#topico-6" id="topico-6" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🎚️ Calibrando expectativa por caso de uso</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m1-3-t6-p1">Aqui está a síntese prática do módulo: <strong class="text-emerald-400">a pergunta não é "local é bom?", é "local é bom para ISTO?"</strong>. Algumas tarefas rodam ótimo na sua máquina hoje; outras ainda pedem o topo da nuvem. A tabela abaixo é o seu mapa de calibração.</p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-3 flex items-center"><span class="mr-2">🗂️</span> Tarefa → viável local?</h3> <div class="font-mono text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto"> <div class="text-neutral-500">tarefa viável local? faixa sugerida</div> <div class="text-neutral-500">────────────────────────────────────────────────────────────</div> <div>resumir / reescrever texto <span class="text-emerald-400">sim ✓✓✓</span> 3-8B Q4</div> <div>traduzir <span class="text-emerald-400">sim ✓✓✓</span> 7-14B Q4</div> <div>classificar / extrair dados <span class="text-emerald-400">sim ✓✓✓</span> 3-8B Q4</div> <div>embeddings / busca (RAG) <span class="text-emerald-400">sim ✓✓✓</span> modelo de embed</div> <div>chat geral / rascunhos <span class="text-emerald-400">sim ✓✓</span> 7-14B Q4</div> <div>código simples / scripts <span class="text-emerald-400">sim ✓✓</span> 14-32B Q4</div> <div>raciocínio matemático médio <span class="text-yellow-400">depende ~</span> 32B+ ou nuvem</div> <div>código complexo de produção <span class="text-yellow-400">depende ~</span> grande ou nuvem</div> <div>pesquisa de ponta / SOTA <span class="text-red-400">hoje não ✗</span> topo da nuvem</div> </div> <p class="text-neutral-500 text-xs mt-3">✓✓✓ ótimo já com hardware modesto · ~ pede modelo grande/hardware forte · ✗ ainda é território do topo pago. (Faixas em bilhões de parâmetros; quantização Q4 detalhada na Trilha 1.4 e 3.3.)</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Mande pro local</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tudo que é privado e sensível (jurídico, saúde, pessoal)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tudo que roda em volume / 24/7 (custo zero ganha)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Tarefas "bem definidas": resumo, classificação, extração</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Por ora, chame a nuvem</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Pico absoluto de raciocínio em problema novo e difícil</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Uso raro e esporádico sem hardware adequado</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Código grande de produção que precisa acertar de primeira</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300 text-sm">Não é "local OU nuvem" — é <strong>local por padrão, nuvem por exceção</strong>. Comece tudo no local; só escale para a nuvem quando a tarefa realmente exigir o pico. Com o tempo, a coluna "depende" vai virando "sim" — porque os modelos melhoram e a sua máquina não muda.</p> </div> <div class="ARCKHÉ-check mb-6 bg-dark-800 border border-dark-600 rounded-xl p-6" data-arckhé-check="modulo-1-3#q1"> <p class="font-medium mb-4">Auto-checagem (opcional): qual é a forma mais honesta de avaliar se um modelo local serve para você?</p> <div class="ARCKHÉ-check-options space-y-2"> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="0" type="button">A) Olhar a porcentagem de MMLU mais alta na tabela do fabricante e escolher</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="1" type="button">B) Rodar a SUA tarefa real com um prompt-padrão e comparar candidatos lado a lado</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="2" type="button">C) Assumir que, por ser local, ele empata com o topo da nuvem em tudo</button> </div> <div aria-live="polite" class="mt-4 text-sm" data-arckhé-check-feedback="" role="status"></div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 mb-6"> <p class="text-sm font-semibold text-neutral-200 mb-3">Conceitos-chave</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-3"> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Por tarefa</div><div class="text-xs text-neutral-400">não no geral</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Local default</div><div class="text-xs text-neutral-400">nuvem exceção</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">Bem definido</div><div class="text-xs text-neutral-400">vai pro local</div></div> <div class="bg-dark-900/40 rounded-lg p-3 border border-dark-600"><div class="text-emerald-400 font-bold text-sm mb-1">"Depende"</div><div class="text-xs text-neutral-400">vira "sim" com o tempo</div></div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Marcar como lido</span><span class="ARCKHÉ-label-done">Lido ✓</span> </button> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Resumo do módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">O elefante é real — e relativo</strong><span class="text-neutral-400"> — sim, o topo da nuvem ainda lidera o pico; mas "burro/lento" depende de tamanho, quantização e hardware.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">A distância está caindo rápido</strong><span class="text-neutral-400"> — Qwen, Llama, DeepSeek, GLM e Gemma trazem o que era fronteira para o aberto.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">O triângulo e o ciclo mudaram</strong><span class="text-neutral-400"> — local zera o custo; software eficiente faz hardware antigo render de novo.</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">Calibre por caso de uso</strong><span class="text-neutral-400"> — benchmark filtra; o teste da SUA tarefa decide. Local por padrão, nuvem por exceção.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-emerald-400 mb-2">Próximo módulo:</h3> <p class="text-neutral-300">1.4 — Anatomia de um LLM local</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-1-2.html">← Módulo anterior</a> <a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-4.html">Próximo módulo →</a> </div> </div> </section> </main> </div> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>IA Local Masterclass · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a></p> </div> </footer> <script> function toggleTopic(button){const t=button.closest('.topic-item');const e=t.querySelector('.topic-explanation');const c=button.closest('.bg-dark-800');if(c){c.querySelectorAll('.topic-explanation.active').forEach(x=>{if(x!==e)x.classList.remove('active')})}e.classList.toggle('active');const ex=e.classList.contains('active');button.setAttribute('aria-expanded',ex?'true':'false')}
     const themeToggle=document.getElementById('theme-toggle');const di=document.getElementById('theme-toggle-dark-icon');const li=document.getElementById('theme-toggle-light-icon');const root=document.documentElement;
     function syncIcons(){if(root.classList.contains('dark')){li.classList.remove('hidden');di.classList.add('hidden')}else{di.classList.remove('hidden');li.classList.add('hidden')}}
     syncIcons();
     if(themeToggle){themeToggle.addEventListener('click',()=>{root.classList.toggle('dark');localStorage.setItem('theme',root.classList.contains('dark')?'dark':'light');try{var pr=JSON.parse(localStorage.getItem('ARCKHÉ.prefs')||'{}');pr.theme=root.classList.contains('dark')?'ARCKHÉ-dark':'claro';localStorage.setItem('ARCKHÉ.prefs',JSON.stringify(pr));}catch(e){}syncIcons();})}
     function openModal(id){const m=document.getElementById(id);if(m){m.classList.remove('hidden');document.body.style.overflow='hidden'}}
     function closeModal(){document.querySelectorAll('.modal').forEach(m=>m.classList.add('hidden'));document.body.style.overflow='auto'}
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-  </script>
-<script src="../../assets/learn.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded',function(){
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()}); </script> <script src="../../assets/learn.js"></script> <script> document.addEventListener('DOMContentLoaded',function(){
       if(window.ARCKHÉ&&typeof ARCKHÉ.init==='function'){
         ARCKHÉ.init();
-        if(ARCKHÉ.registerCheck){ARCKHÉ.registerCheck('modulo-1-3#q1',{answer:1,explain:{0:'Cuidado — a tabela do fabricante sofre cherry-pick e contaminaçêo. Número alto nêo garante que serve pra sua tarefa.',1:'Isso. O único benchmark que conta é o da SUA tarefa: mesmo prompt, candidatos lado a lado, você julga o resultado.',2:'Nêo. Hoje o topo da nuvem ainda lidera o pico de raciocínio; o local ganha em privacidade, custo e disponibilidade — por tarefa.'}});}
+        if(ARCKHÉ.registerCheck){ARCKHÉ.registerCheck('modulo-1-3#q1',{answer:1,explain:{0:'Cuidado — a tabela do fabricante sofre cherry-pick e contaminação. Número alto não garante que serve pra sua tarefa.',1:'Isso. O único benchmark que conta é o da SUA tarefa: mesmo prompt, candidatos lado a lado, você julga o resultado.',2:'Não. Hoje o topo da nuvem ainda lidera o pico de raciocínio; o local ganha em privacidade, custo e disponibilidade — por tarefa.'}});}
       }
-    });
-  </script>
-</body>
-</html>
+    }); </script> </body> </html> 

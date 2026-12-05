@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="en">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="local-ai" name="ARCKHÉ-course"/>
-<title>3.6 Embeddings, memory &amp; basic RAG | IA Local Masterclass</title>
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="local-ai" name="ARCKHÉ-course"> <title>3.6 Embeddings, memory &amp; basic RAG | IA Local Masterclass</title> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -33,16 +54,7 @@
       var ACC = { emerald:[152,76,45], blue:[217,91,60], purple:[258,90,66], amber:[38,92,50], teal:[174,72,41], rose:[350,89,60] };
       var a = ACC[p.accent]||ACC.emerald; s.setProperty('--accent-h',a[0]+''); s.setProperty('--accent-s',a[1]+'%'); s.setProperty('--accent-l',a[2]+'%'); s.setProperty('--accent','hsl('+a[0]+' '+a[1]+'% '+a[2]+'%)');
     } catch(err){ try{ document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; }catch(e){} }
-  })();
-  </script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="../../../assets/learn.css" rel="stylesheet"/>
-<script data-ARCKHÉ-manifest="" type="application/json">
-  {
+  })(); </script> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <link href="../../../assets/learn.css" rel="stylesheet"> <script data-arckhé-manifest="" type="application/json"> {
     "course": "local-ai",
     "tracks": [
       { "n": "1", "title": "Fundamentos", "modules": [
@@ -57,10 +69,10 @@
         { "id": "2-3", "title": "Sistema operacional, drivers e base", "topics": 6, "href": "curso/trilha2/modulo-2-3.html" },
         { "id": "2-4", "title": "Rede privada com Tailscale", "topics": 6, "href": "curso/trilha2/modulo-2-4.html" }
       ]},
-      { "n": "3", "title": "Instalaçêo & Técnicas", "modules": [
+      { "n": "3", "title": "Instalação & Técnicas", "modules": [
         { "id": "3-1", "title": "Primeiro modelo rodando: Ollama", "topics": 6, "href": "curso/trilha3/modulo-3-1.html" },
         { "id": "3-2", "title": "Interface tipo ChatGPT: Open WebUI & LM Studio", "topics": 6, "href": "curso/trilha3/modulo-3-2.html" },
-        { "id": "3-3", "title": "Escolhendo e baixando o modelo certo: GGUF e quantizaçêo", "topics": 6, "href": "curso/trilha3/modulo-3-3.html" },
+        { "id": "3-3", "title": "Escolhendo e baixando o modelo certo: GGUF e quantização", "topics": 6, "href": "curso/trilha3/modulo-3-3.html" },
         { "id": "3-4", "title": "Parâmetros e qualidade: contexto, temperatura, offload", "topics": 6, "href": "curso/trilha3/modulo-3-4.html" },
         { "id": "3-5", "title": "Servindo via API local compatível com OpenAI", "topics": 6, "href": "curso/trilha3/modulo-3-5.html" },
         { "id": "3-6", "title": "Embeddings, memória & RAG básico", "topics": 6, "href": "curso/trilha3/modulo-3-6.html" }
@@ -74,466 +86,7 @@
         { "id": "4-6", "title": "Performance, escala & troubleshooting", "topics": 6, "href": "curso/trilha4/modulo-4-6.html" }
       ]}
     ]
-  }
-  </script>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124,58,237,0.12); }
-    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124,58,237,0.25); }
-    html:not(.dark) .hover\:bg-purple-500\/30:hover { background-color: rgba(124,58,237,0.18); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/arckhe-/curso/trilha3/modulo-3-6.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/arckhe-/en/curso/trilha3/modulo-3-6.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/arckhe-/es/curso/trilha3/modulo-3-6.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-6.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-3-6.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../../../es/curso/trilha3/modulo-3-6.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:bg-dark-800 focus:rounded-lg" href="#conteudo">Skip to content</a>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🖥️</span>
-<span class="font-bold text-lg hidden sm:inline">Local AI Masterclass</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Hardware</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Installation</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Advanced</span></a>
-<button aria-label="Toggle theme" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav aria-label="Navigation track" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-purple-400" href="../../index.html">Start</a><span>/</span>
-<a class="hover:text-purple-400" href="index.html">Installation &amp; Techniques</a><span>/</span>
-<span class="text-purple-400">Module 3.6</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MODULE 3.6</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🧠 Embeddings, memory &amp; basic RAG</h1>
-<p class="text-lg text-neutral-300 max-w-3xl">Your local model doesn’t know the <strong class="text-neutral-100">your</strong> documents—but it can learn to know them. In this module, you’ll learn the trio that gives local AI memory: <strong class="text-neutral-100">embeddings</strong> (turn text into meaning), <strong class="text-neutral-100">vector database</strong> (store and search) and <strong class="text-neutral-100">RAG</strong> (answer based on your files). In the end, a complete RAG running in just a few lines, 100% locally.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Topics</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~40</div><div class="text-xs text-neutral-400">Minutes</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Intermediate</div><div class="text-xs text-neutral-400">Level</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Practical</div><div class="text-xs text-neutral-400">Type</div></div>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid lg:grid-cols-[230px_1fr] gap-8">
-<!-- TOC -->
-<aside class="hidden lg:block">
-<nav aria-label="Page index" class="sticky top-24 self-start" data-ARCKHÉ-toc="">
-<p class="text-xs text-neutral-400 mb-2 uppercase tracking-wide">Section <span class="ARCKHÉ-toc-pos" data-ARCKHÉ-section-counter="">1</span> of 6</p>
-<ol class="space-y-1 text-sm">
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-1">1. What embeddings are</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-2">2. Why RAG</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-3">3. Anatomy of a RAG</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-4">4. Running embeddings locally</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-5">5. Simple vector database</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-6">6. A minimal end-to-end RAG</a></li>
-</ol>
-<div aria-label="Module 3.6 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter mt-6 pt-4 border-t border-dark-600" data-ARCKHÉ-meter="modulo:3-6" role="progressbar">
-<div class="flex items-center justify-between mb-1"><span class="text-xs text-neutral-400">Module</span><span class="text-xs text-purple-400 font-bold" data-ARCKHÉ-meter-pct="">0%</span></div>
-<div class="ARCKHÉ-bar h-1.5 rounded-full bg-dark-700 overflow-hidden"><div class="ARCKHÉ-bar__fill h-full bg-purple-500" data-ARCKHÉ-meter-fill="" style="width:0%"></div></div>
-<p class="text-[11px] text-neutral-500 mt-1"><span data-ARCKHÉ-meter-frac="">0 of 6</span></p>
-</div>
-</nav>
-</aside>
-<main class="ARCKHÉ-prose min-w-0" id="conteudo">
-<h2 class="text-2xl font-bold mb-6">Detailed content</h2>
-<!-- TÓPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-module="3-6" data-ARCKHÉ-topic="modulo-3-6#topico-1" data-ARCKHÉ-track="3" id="topico-1" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">🔢 What embeddings are</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-6-t1-p1">Computers don’t understand words—they understand numbers. <strong class="text-purple-400">Embedding</strong> is the trick that turns text into numbers while preserving the <em>meaning</em>: each sentence becomes a long list of numbers (a vector), and texts with similar meaning end up <strong class="text-purple-400">nearby</strong> of each other in an imaginary space. "Cat" and "feline" stay close; "cat" and "truck" are far apart.</p>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> New here?</h3>
-<p class="text-neutral-300 text-sm"><strong>"Embedding"</strong> (or <strong>"vector"</strong>) is a list of numbers—like <span class="font-mono text-purple-400">[0.12, -0.03, 0.88, ...]</span>, generally with 384 to 1024 positions—which represents the <em>meaning</em> of text. A <strong>"embedding model"</strong> is a small AI trained only to produce these vectors (it doesn’t generate text, it just “measures meaning”). <strong>"Similarity"</strong> = how close two vectors are; close = similar meaning.</p>
-</div>
-<div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🔑</span> The central idea</h3>
-<p class="text-neutral-300 mb-4">Embeddings turn “searching for text” into a problem of <strong>geometry</strong>:</p>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span>Each piece of text becomes a <strong>point</strong> in a space with many dimensions.</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span>Similar meanings stay <strong>next</strong>; distant meanings become <strong>far</strong>.</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span>Searching for “what matches the question” becomes finding the <strong>nearest points</strong> — it doesn’t matter whether the exact words match.</span></li>
-</ul>
-</div>
-<div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="Each text becomes a point in a space; similar meanings form nearby clusters, and the question finds its nearest neighbors" class="w-full h-auto" role="img" viewbox="0 0 1000 260">
-<defs>
-<pattern height="32" id="m36-grid2" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.12" r="1.3"></circle></pattern>
-<filter height="180%" id="m36-glow2" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.6"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-</defs>
-<rect fill="url(#m36-grid2)" height="260" width="1000" x="0" y="0"></rect>
-<!-- vizinhança da pergunta -->
-<circle cx="245" cy="135" fill="#697B93" opacity="0.06" r="86" stroke="#697B93" stroke-dasharray="6 6" stroke-width="1.5"></circle>
-<text fill="#7dd3fc" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="245" y="42">neighbors of the question</text>
-<!-- cluster animais (perto da pergunta) -->
-<g filter="url(#m36-glow2)">
-<circle cx="205" cy="108" fill="#c084fc" r="6"></circle><circle cx="282" cy="126" fill="#c084fc" r="6"></circle><circle cx="226" cy="178" fill="#c084fc" r="6"></circle>
-</g>
-<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="178" y="104">cat</text>
-<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="292" y="124">feline</text>
-<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="236" y="195">kitty</text>
-<!-- pergunta (ciano) -->
-<g filter="url(#m36-glow2)"><circle cx="248" cy="138" fill="#697B93" r="8"></circle></g>
-<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="248" y="235">question: "my pet"</text>
-<!-- cluster transporte (longe) -->
-<g filter="url(#m36-glow2)">
-<circle cx="640" cy="78" fill="#c084fc" r="6"></circle><circle cx="708" cy="96" fill="#c084fc" r="6"></circle><circle cx="660" cy="128" fill="#c084fc" r="6"></circle>
-</g>
-<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="612" y="64">car</text>
-<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="718" y="94">motorcycle</text>
-<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="668" y="146">vehicle</text>
-<text fill="#9aa6b2" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="660" y="178">≈ transportation (far away)</text>
-<!-- cluster comida (longe) -->
-<g filter="url(#m36-glow2)">
-<circle cx="800" cy="186" fill="#c084fc" r="6"></circle><circle cx="862" cy="202" fill="#c084fc" r="6"></circle><circle cx="820" cy="228" fill="#c084fc" r="6"></circle>
-</g>
-<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="772" y="182">pizza</text>
-<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="872" y="200">banana</text>
-<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="830" y="245">fruit</text>
-</svg>
-</div>
-<p class="text-sm text-neutral-400 mb-6">Each word becomes a <strong class="text-neutral-200">point</strong>. The question (in cyan) lands near the "animals" cluster and far from "transportation" and "food"—so the search returns <strong class="text-neutral-200">cat, feline, kitty</strong>, even if the question doesn’t use any of those words. This is a search for <em>meaning</em>, not by exact word.</p>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Text</div><div class="text-xs text-neutral-400">becomes a vector</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Meaning</div><div class="text-xs text-neutral-400">becomes distance</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Nearby</div><div class="text-xs text-neutral-400">= similar</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Search</div><div class="text-xs text-neutral-400">= find neighbors</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-6#topico-2" id="topico-2" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">📚 Why RAG</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-6-t2-p1">The local model knows a lot about the world — but it knows nothing about <strong class="text-purple-400">your</strong> world: your PDFs, your notes, your company’s internal documentation. Training the model again with this data is expensive and slow. <strong class="text-purple-400">RAG</strong> solve it externally: when the question comes in, it <em>search</em> the right excerpts from your documents and <em>paste</em> in the prompt as context. The model responds by reading it — no retraining needed.</p>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> New here?</h3>
-<p class="text-neutral-300 text-sm"><strong>RAG</strong> = <strong>R</strong>etrieval-<strong>A</strong>ugmented <strong>G</strong>eneration (retrieval-augmented generation). In plain English: <em>"before answering, go find the relevant passages and read them"</em>. The model stays the same — you just enrich the prompt with the right material at the right time.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Model only (no RAG)</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Doesn’t know your private documents</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Hallucinates" when it doesn’t know — makes things up confidently</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Knowledge frozen as of the training date</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Can’t cite the source</span></li>
-</ul>
-</div>
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Model + RAG</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Answers questions about YOUR files</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Fewer hallucinations — responds based on the retrieved passage</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Updates instantly: change the document, change the response</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>You can show where the answer came from</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">🆚</span> RAG isn’t fine-tuning</h3>
-<p class="text-neutral-300 text-sm"><strong>Fine-tuning</strong> changes the <em>weights</em> of the model (teaches it a new way to respond) — expensive, slow, and hard to update. <strong>RAG</strong> doesn't touch the model: it only decides <em>what to show</em> in the prompt. For “answer questions about my data,” RAG is almost always the simplest, cheapest, and most updatable option.</p>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300 text-sm">RAG is what provides <strong>memory</strong> long-term memory to a local agent (Track 4): you store conversations, notes, and facts as vectors, and the agent “remembers” by retrieving what matters — instead of trying to cram everything into the context window. Memory = RAG over what has already happened.</p>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Search</div><div class="text-xs text-neutral-400">the right snippets</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Increase</div><div class="text-xs text-neutral-400">the prompt</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Generate</div><div class="text-xs text-neutral-400">the answer</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Without</div><div class="text-xs text-neutral-400">retrain</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-6#topico-3" id="topico-3" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">🔧 Anatomy of a RAG</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-6-t3-p1">Every RAG has two halves: the <strong class="text-purple-400">ingestion</strong> (done once, when you add documents) and <strong class="text-purple-400">query</strong> (done for each question). Understand the diagram and the rest becomes a code detail.</p>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> New here?</h3>
-<p class="text-neutral-300 text-sm"><strong>"Chunk"</strong> (chunk) is a section of the document—a paragraph, around 200–500 tokens. You split the text into chunks because (1) the embeddings model has a size limit and (2) you want to retrieve only the section <em>relevant</em>, not the whole file. A good chunk is self-contained (makes sense on its own) and neither too large nor too tiny.</p>
-</div>
-<div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="RAG pipeline: the document is broken into pieces, embedded, and stored in the vector database; the question is embedded, searches for neighbors in the database, and the passages go to the local LLM, which puts together the answer" class="w-full h-auto" role="img" viewbox="0 0 1000 320">
-<defs>
-<lineargradient id="m36-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient>
-<filter height="180%" id="m36-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m36-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.12" r="1.3"></circle></pattern>
-<marker id="m36-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#c084fc"></path></marker>
-<marker id="m36-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
-</defs>
-<rect fill="url(#m36-grid)" height="320" width="1000" x="0" y="0"></rect>
-<!-- legendas de lane -->
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="12" font-weight="700" x="24" y="26">INGESTION (once)</text>
-<text fill="#697B93" font-family="Inter,sans-serif" font-size="12" font-weight="700" x="24" y="300">QUERY (with each question)</text>
-<!-- arrows ingestêo -->
-<g fill="none" opacity="0.7" stroke="#c084fc" stroke-width="2">
-<path d="M174,68 L210,68" marker-end="url(#m36-ah)"></path>
-<path d="M354,68 L392,68" marker-end="url(#m36-ah)"></path>
-<path d="M474,96 C474,118 498,120 500,130" marker-end="url(#m36-ah)"></path>
-</g>
-<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="192" y="58">breaks</text>
-<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="373" y="58">embeds</text>
-<text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="10" x="520" y="112">keeps</text>
-<!-- arrows consulta -->
-<g fill="none" opacity="0.65" stroke="#697B93" stroke-width="2">
-<path d="M174,256 L210,256" marker-end="url(#m36-ahc)"></path>
-<path d="M374,256 C440,256 470,212 498,196" marker-end="url(#m36-ahc)"></path>
-<path d="M606,168 L662,168" marker-end="url(#m36-ahc)"></path>
-<path d="M820,168 L838,168" marker-end="url(#m36-ahc)"></path>
-</g>
-<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="192" y="246">embeds</text>
-<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="452" y="214">nearest-neighbor search</text>
-<text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="634" y="158">snippets</text>
-<!-- caixas ingestêo -->
-<g font-family="Inter,sans-serif">
-<g><rect fill="#1a1230" height="56" rx="12" stroke="#c084fc" stroke-width="2" width="150" x="24" y="40"></rect><text fill="#e9d5ff" font-size="14" font-weight="700" text-anchor="middle" x="99" y="66">📄 Document</text><text fill="#c4b5d6" font-size="11" text-anchor="middle" x="99" y="84">.txt / .pdf</text></g>
-<g><rect fill="#1a1230" height="56" rx="12" stroke="#c084fc" stroke-width="2" width="144" x="210" y="40"></rect><text fill="#e9d5ff" font-size="14" font-weight="700" text-anchor="middle" x="282" y="66">✂️ Chunks</text><text fill="#c4b5d6" font-size="11" text-anchor="middle" x="282" y="84">(chunks)</text></g>
-<g><rect fill="#1a1230" height="56" rx="12" stroke="#c084fc" stroke-width="2" width="164" x="392" y="40"></rect><text fill="#e9d5ff" font-size="14" font-weight="700" text-anchor="middle" x="474" y="66">🔢 Embeddings</text><text fill="#c4b5d6" font-size="11" text-anchor="middle" x="474" y="84">vectors</text></g>
-</g>
-<!-- banco vetorial central -->
-<g filter="url(#m36-glow)"><rect fill="#1a1230" height="76" rx="14" stroke="url(#m36-grad)" stroke-width="2.5" width="206" x="400" y="130"></rect></g>
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="503" y="162">🗄️ Vector Store</text>
-<text fill="#c4b5d6" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="503" y="184">similarity search</text>
-<!-- caixas consulta -->
-<g font-family="Inter,sans-serif">
-<g><rect fill="#0e1b26" height="56" rx="12" stroke="#697B93" stroke-width="2" width="150" x="24" y="228"></rect><text fill="#bfe6ff" font-size="14" font-weight="700" text-anchor="middle" x="99" y="254">❓ Question</text><text fill="#8fbede" font-size="11" text-anchor="middle" x="99" y="272">from the user</text></g>
-<g><rect fill="#0e1b26" height="56" rx="12" stroke="#697B93" stroke-width="2" width="164" x="210" y="228"></rect><text fill="#bfe6ff" font-size="13" font-weight="700" text-anchor="middle" x="292" y="254">🔢 Question vector</text><text fill="#8fbede" font-size="11" text-anchor="middle" x="292" y="272">same model</text></g>
-<g filter="url(#m36-glow)"><rect fill="#1a1230" height="76" rx="14" stroke="url(#m36-grad)" stroke-width="2.5" width="158" x="662" y="130"></rect></g>
-<text fill="#c084fc" font-size="15" font-weight="700" text-anchor="middle" x="741" y="162">🤖 Local LLM</text>
-<text fill="#c4b5d6" font-size="11" text-anchor="middle" x="741" y="184">builds the response</text>
-<g><rect fill="#0e1b26" height="76" rx="14" stroke="#697B93" stroke-width="2" width="148" x="838" y="130"></rect><text fill="#bfe6ff" font-size="15" font-weight="700" text-anchor="middle" x="912" y="162">✅ Answer</text><text fill="#8fbede" font-size="11" text-anchor="middle" x="912" y="184">with sources</text></g>
-</g>
-</svg>
-</div>
-<p class="text-sm text-neutral-400 mb-6">Read in two rows: above (purple), the <strong class="text-neutral-200">ingestion</strong> — document → chunks → vectors → database. Below (in cyan), the <strong class="text-neutral-200">query</strong> — question → vector → find the neighbors in the database → the <strong class="text-neutral-200">Local LLM</strong> receives the passages and writes the answer. The same embeddings model is used on both sides.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-4">The 6 steps, in order</h3>
-<div class="space-y-6 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-neutral-100 mb-1">Chunk — split up the document</h4>
-<p class="text-neutral-300 text-sm">Split the text into self-contained chunks (e.g., 1 paragraph). Only during ingestion.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-neutral-100 mb-1">Embed — turn into a vector</h4>
-<p class="text-neutral-300 text-sm">Pass each chunk through the embedding model; each one becomes a vector.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-neutral-100 mb-1">Store — save to the vector database</h4>
-<p class="text-neutral-300 text-sm">Save the vector + original text in the vector store. Done: document “indexed.”</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">4</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-neutral-100 mb-1">Query — embed the question</h4>
-<p class="text-neutral-300 text-sm">When you ask a question, embed its text with the <em>same</em> model.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">5</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-neutral-100 mb-1">Retrieve — find the nearest neighbors</h4>
-<p class="text-neutral-300 text-sm">Ask the database for the N chunks closest to the question vector.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">6</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-neutral-100 mb-1">Generate — respond with context</h4>
-<p class="text-neutral-300 text-sm">Paste the excerpts into the prompt and ask the local LLM to answer using only them.</p>
-</div>
-</div>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Ingestion</div><div class="text-xs text-neutral-400">chunk·embed·store</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Query</div><div class="text-xs text-neutral-400">query·retrieve·gen</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Same</div><div class="text-xs text-neutral-400">embedding model</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">LLM</div><div class="text-xs text-neutral-400">only at the end</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-6#topico-4" id="topico-4" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">⚡ Running embeddings locally</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-6-t4-p1">Embedding models are <strong class="text-purple-400">small ones</strong> — some are only a few hundred MB and run smoothly even on budget hardware, without a GPU. The <span class="font-mono text-purple-400">nomic-embed-text</span> is a great default to start with: lightweight, good at Portuguese, and already packaged in Ollama. Let’s download it and generate the first vector.</p>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">⌨️</span> Practical example: your first embedding</h3>
-<p class="text-neutral-400 text-sm mb-3"><strong>Objective:</strong> download an embeddings model and turn a sentence into a vector. Paste it into the terminal and then into Python.</p>
-<div class="font-mono text-xs sm:text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto mb-3">
-<div class="text-neutral-500"># 1) download a small embedding model (~270 MB)</div>
-<div>ollama pull nomic-embed-text</div>
-<div class="text-neutral-500 mt-3"># 2a) generate a text vector using the Ollama REST API</div>
-<div>curl http://localhost:11434/api/embeddings -d '{</div>
-<div>  "model": "nomic-embed-text",</div>
-<div>  "prompt": "Local AI runs on your machine"</div>
-<div>}'</div>
-<div class="text-neutral-500 mt-3"># 2b) or from Python, using the OpenAI SDK pointed at the local instance (module 3.5)</div>
-<div>from openai import OpenAI</div>
-<div>client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")</div>
-<div>v = client.embeddings.create(model="nomic-embed-text",</div>
-<div>                     input="Local AI runs on your machine")</div>
-<div>print(len(v.data[0].embedding))  <span class="text-neutral-500"># e.g.: 768 → the vector size</span></div>
-</div>
-<p class="text-neutral-400 text-sm"><strong>How to check:</strong> o <span class="font-mono text-purple-400">curl</span> returns a JSON object with a long list of numbers — that's the vector. In Python, <span class="font-mono text-purple-400">len(...)</span> prints a <em>dimension</em> (e.g., 768). If it printed a number, your embeddings are running 100% locally. Save that number: all vectors from the same model have the same size.</p>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300 text-sm">Use <strong>the same embeddings model</strong> to index the documents and embed the question. Mixing models (or switching models midway) breaks search because the vectors no longer live in the same space. Did you switch embedding models? Re-index everything.</p>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Small</div><div class="text-xs text-neutral-400">runs even without a GPU</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">nomic</div><div class="text-xs text-neutral-400">good default</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">768</div><div class="text-xs text-neutral-400">fixed dimensions</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Same</div><div class="text-xs text-neutral-400">model on both sides</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-6#topico-5" id="topico-5" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">🗄️ Simple vector database</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-6-t5-p1">You could store the vectors in a list and compare them one by one—it works with 10 chunks, but becomes painfully slow with 100,000. A <strong class="text-purple-400">vector database</strong> is built for this: it stores vectors and quickly answers the question "which are the N most similar to this one?".</p>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6">
-<h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> New here?</h3>
-<p class="text-neutral-300 text-sm"><strong>"Vector store" / "vector database"</strong> is a database specialized in finding similarities between vectors. Common local options: <strong>Chroma</strong> (easiest to get started, stores on disk with 2 lines), <strong>FAISS</strong> (Meta's library, incredibly fast, no server) and <strong>sqlite-vec</strong> (an extension that adds vector search to the SQLite you already know). They all run locally, without the cloud.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-<h4 class="font-bold text-purple-400 mb-2">🟣 Chroma</h4>
-<p class="text-neutral-300 text-sm mb-3">Simpler to get started. Persists to disk on its own, user-friendly API.</p>
-<p class="text-xs text-neutral-400"><strong>Use when:</strong> wants to set up a RAG in minutes.</p>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-<h4 class="font-bold text-purple-400 mb-2">🟣 FAISS</h4>
-<p class="text-neutral-300 text-sm mb-3">Meta’s search library. Very fast, great at scale.</p>
-<p class="text-xs text-neutral-400"><strong>Use when:</strong> there are many vectors, and speed matters.</p>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-<h4 class="font-bold text-purple-400 mb-2">🟣 sqlite-vec</h4>
-<p class="text-neutral-300 text-sm mb-3">Vector search inside a SQLite file. No server.</p>
-<p class="text-xs text-neutral-400"><strong>Use when:</strong> already uses SQLite and wants a single file.</p>
-</div>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">⌨️</span> Minimal setup with Chroma</h3>
-<p class="text-neutral-400 text-sm mb-3"><strong>Objective:</strong> store a vector and find the closest match—the heart of RAG, in isolation.</p>
-<div class="font-mono text-xs sm:text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto mb-3"><pre class="whitespace-pre leading-relaxed"><span class="text-neutral-500"># pip install chromadb</span>
+  } </script> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .hover\:bg-purple-500\/30:hover{background-color:rgba(124,58,237,.18)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/curso/trilha3/modulo-3-6.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/en/curso/trilha3/modulo-3-6.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/es/curso/trilha3/modulo-3-6.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-6.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-3-6.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">EN</a><a href="../../../es/curso/trilha3/modulo-3-6.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:bg-dark-800 focus:rounded-lg" href="#conteudo">Skip to content</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🖥️</span> <span class="font-bold text-lg hidden sm:inline">Local AI Masterclass</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Hardware</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Installation</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Advanced</span></a> <button aria-label="Toggle theme" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav aria-label="Navigation track" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-purple-400" href="../../index.html">Start</a><span>/</span> <a class="hover:text-purple-400" href="index.html">Installation &amp; Techniques</a><span>/</span> <span class="text-purple-400">Module 3.6</span> </div> </nav> <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MODULE 3.6</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧠 Embeddings, memory &amp; basic RAG</h1> <p class="text-lg text-neutral-300 max-w-3xl">Your local model doesn’t know the <strong class="text-neutral-100">your</strong> documents—but it can learn to know them. In this module, you’ll learn the trio that gives local AI memory: <strong class="text-neutral-100">embeddings</strong> (turn text into meaning), <strong class="text-neutral-100">vector database</strong> (store and search) and <strong class="text-neutral-100">RAG</strong> (answer based on your files). In the end, a complete RAG running in just a few lines, 100% locally.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Topics</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~40</div><div class="text-xs text-neutral-400">Minutes</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Intermediate</div><div class="text-xs text-neutral-400">Level</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Practical</div><div class="text-xs text-neutral-400">Type</div></div> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid lg:grid-cols-[230px_1fr] gap-8"> <aside class="hidden lg:block"> <nav aria-label="Page index" class="sticky top-24 self-start" data-arckhé-toc=""> <p class="text-xs text-neutral-400 mb-2 uppercase tracking-wide">Section <span class="ARCKHÉ-toc-pos" data-arckhé-section-counter="">1</span> of 6</p> <ol class="space-y-1 text-sm"> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-1">1. What embeddings are</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-2">2. Why RAG</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-3">3. Anatomy of a RAG</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-4">4. Running embeddings locally</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-5">5. Simple vector database</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-6">6. A minimal end-to-end RAG</a></li> </ol> <div aria-label="Module 3.6 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter mt-6 pt-4 border-t border-dark-600" data-arckhé-meter="modulo:3-6" role="progressbar"> <div class="flex items-center justify-between mb-1"><span class="text-xs text-neutral-400">Module</span><span class="text-xs text-purple-400 font-bold" data-arckhé-meter-pct="">0%</span></div> <div class="ARCKHÉ-bar h-1.5 rounded-full bg-dark-700 overflow-hidden"><div class="ARCKHÉ-bar__fill h-full bg-purple-500" data-arckhé-meter-fill="" style="width:0%"></div></div> <p class="text-[11px] text-neutral-500 mt-1"><span data-arckhé-meter-frac="">0 of 6</span></p> </div> </nav> </aside> <main class="ARCKHÉ-prose min-w-0" id="conteudo"> <h2 class="text-2xl font-bold mb-6">Detailed content</h2> <section class="mb-16" data-arckhé-module="3-6" data-arckhé-topic="modulo-3-6#topico-1" data-arckhé-track="3" id="topico-1" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">🔢 What embeddings are</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-6-t1-p1">Computers don’t understand words—they understand numbers. <strong class="text-purple-400">Embedding</strong> is the trick that turns text into numbers while preserving the <em>meaning</em>: each sentence becomes a long list of numbers (a vector), and texts with similar meaning end up <strong class="text-purple-400">nearby</strong> of each other in an imaginary space. "Cat" and "feline" stay close; "cat" and "truck" are far apart.</p> <div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> New here?</h3> <p class="text-neutral-300 text-sm"><strong>"Embedding"</strong> (or <strong>"vector"</strong>) is a list of numbers—like <span class="font-mono text-purple-400">[0.12, -0.03, 0.88, ...]</span>, generally with 384 to 1024 positions—which represents the <em>meaning</em> of text. A <strong>"embedding model"</strong> is a small AI trained only to produce these vectors (it doesn’t generate text, it just “measures meaning”). <strong>"Similarity"</strong> = how close two vectors are; close = similar meaning.</p> </div> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🔑</span> The central idea</h3> <p class="text-neutral-300 mb-4">Embeddings turn “searching for text” into a problem of <strong>geometry</strong>:</p> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span>Each piece of text becomes a <strong>point</strong> in a space with many dimensions.</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span>Similar meanings stay <strong>next</strong>; distant meanings become <strong>far</strong>.</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span>Searching for “what matches the question” becomes finding the <strong>nearest points</strong> — it doesn’t matter whether the exact words match.</span></li> </ul> </div> <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="Each text becomes a point in a space; similar meanings form nearby clusters, and the question finds its nearest neighbors" class="w-full h-auto" role="img" viewbox="0 0 1000 260"> <defs> <pattern height="32" id="m36-grid2" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.12" r="1.3"></circle></pattern> <filter height="180%" id="m36-glow2" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.6"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> </defs> <rect fill="url(#m36-grid2)" height="260" width="1000" x="0" y="0"></rect> <circle cx="245" cy="135" fill="#697B93" opacity="0.06" r="86" stroke="#697B93" stroke-dasharray="6 6" stroke-width="1.5"></circle> <text fill="#7dd3fc" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="245" y="42">neighbors of the question</text> <g filter="url(#m36-glow2)"> <circle cx="205" cy="108" fill="#c084fc" r="6"></circle><circle cx="282" cy="126" fill="#c084fc" r="6"></circle><circle cx="226" cy="178" fill="#c084fc" r="6"></circle> </g> <text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="178" y="104">cat</text> <text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="292" y="124">feline</text> <text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="236" y="195">kitty</text> <g filter="url(#m36-glow2)"><circle cx="248" cy="138" fill="#697B93" r="8"></circle></g> <text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="248" y="235">question: "my pet"</text> <g filter="url(#m36-glow2)"> <circle cx="640" cy="78" fill="#c084fc" r="6"></circle><circle cx="708" cy="96" fill="#c084fc" r="6"></circle><circle cx="660" cy="128" fill="#c084fc" r="6"></circle> </g> <text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="612" y="64">car</text> <text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="718" y="94">motorcycle</text> <text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="668" y="146">vehicle</text> <text fill="#9aa6b2" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="660" y="178">≈ transportation (far away)</text> <g filter="url(#m36-glow2)"> <circle cx="800" cy="186" fill="#c084fc" r="6"></circle><circle cx="862" cy="202" fill="#c084fc" r="6"></circle><circle cx="820" cy="228" fill="#c084fc" r="6"></circle> </g> <text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="772" y="182">pizza</text> <text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="872" y="200">banana</text> <text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="12" x="830" y="245">fruit</text> </svg> </div> <p class="text-sm text-neutral-400 mb-6">Each word becomes a <strong class="text-neutral-200">point</strong>. The question (in cyan) lands near the "animals" cluster and far from "transportation" and "food"—so the search returns <strong class="text-neutral-200">cat, feline, kitty</strong>, even if the question doesn’t use any of those words. This is a search for <em>meaning</em>, not by exact word.</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Text</div><div class="text-xs text-neutral-400">becomes a vector</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Meaning</div><div class="text-xs text-neutral-400">becomes distance</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Nearby</div><div class="text-xs text-neutral-400">= similar</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Search</div><div class="text-xs text-neutral-400">= find neighbors</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-6#topico-2" id="topico-2" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">📚 Why RAG</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-6-t2-p1">The local model knows a lot about the world — but it knows nothing about <strong class="text-purple-400">your</strong> world: your PDFs, your notes, your company’s internal documentation. Training the model again with this data is expensive and slow. <strong class="text-purple-400">RAG</strong> solve it externally: when the question comes in, it <em>search</em> the right excerpts from your documents and <em>paste</em> in the prompt as context. The model responds by reading it — no retraining needed.</p> <div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> New here?</h3> <p class="text-neutral-300 text-sm"><strong>RAG</strong> = <strong>R</strong>etrieval-<strong>A</strong>ugmented <strong>G</strong>eneration (retrieval-augmented generation). In plain English: <em>"before answering, go find the relevant passages and read them"</em>. The model stays the same — you just enrich the prompt with the right material at the right time.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Model only (no RAG)</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Doesn’t know your private documents</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Hallucinates" when it doesn’t know — makes things up confidently</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Knowledge frozen as of the training date</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Can’t cite the source</span></li> </ul> </div> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Model + RAG</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Answers questions about YOUR files</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Fewer hallucinations — responds based on the retrieved passage</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Updates instantly: change the document, change the response</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>You can show where the answer came from</span></li> </ul> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-3 flex items-center"><span class="mr-2">🆚</span> RAG isn’t fine-tuning</h3> <p class="text-neutral-300 text-sm"><strong>Fine-tuning</strong> changes the <em>weights</em> of the model (teaches it a new way to respond) — expensive, slow, and hard to update. <strong>RAG</strong> doesn't touch the model: it only decides <em>what to show</em> in the prompt. For “answer questions about my data,” RAG is almost always the simplest, cheapest, and most updatable option.</p> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300 text-sm">RAG is what provides <strong>memory</strong> long-term memory to a local agent (Track 4): you store conversations, notes, and facts as vectors, and the agent “remembers” by retrieving what matters — instead of trying to cram everything into the context window. Memory = RAG over what has already happened.</p> </div> <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Search</div><div class="text-xs text-neutral-400">the right snippets</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Increase</div><div class="text-xs text-neutral-400">the prompt</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Generate</div><div class="text-xs text-neutral-400">the answer</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Without</div><div class="text-xs text-neutral-400">retrain</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-6#topico-3" id="topico-3" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🔧 Anatomy of a RAG</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-6-t3-p1">Every RAG has two halves: the <strong class="text-purple-400">ingestion</strong> (done once, when you add documents) and <strong class="text-purple-400">query</strong> (done for each question). Understand the diagram and the rest becomes a code detail.</p> <div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> New here?</h3> <p class="text-neutral-300 text-sm"><strong>"Chunk"</strong> (chunk) is a section of the document—a paragraph, around 200–500 tokens. You split the text into chunks because (1) the embeddings model has a size limit and (2) you want to retrieve only the section <em>relevant</em>, not the whole file. A good chunk is self-contained (makes sense on its own) and neither too large nor too tiny.</p> </div> <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="RAG pipeline: the document is broken into pieces, embedded, and stored in the vector database; the question is embedded, searches for neighbors in the database, and the passages go to the local LLM, which puts together the answer" class="w-full h-auto" role="img" viewbox="0 0 1000 320"> <defs> <lineargradient id="m36-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient> <filter height="180%" id="m36-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m36-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.12" r="1.3"></circle></pattern> <marker id="m36-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#c084fc"></path></marker> <marker id="m36-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker> </defs> <rect fill="url(#m36-grid)" height="320" width="1000" x="0" y="0"></rect> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="12" font-weight="700" x="24" y="26">INGESTION (once)</text> <text fill="#697B93" font-family="Inter,sans-serif" font-size="12" font-weight="700" x="24" y="300">QUERY (with each question)</text> <g fill="none" opacity="0.7" stroke="#c084fc" stroke-width="2"> <path d="M174,68 L210,68" marker-end="url(#m36-ah)"></path> <path d="M354,68 L392,68" marker-end="url(#m36-ah)"></path> <path d="M474,96 C474,118 498,120 500,130" marker-end="url(#m36-ah)"></path> </g> <text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="192" y="58">breaks</text> <text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="373" y="58">embeds</text> <text fill="#d8b4fe" font-family="Inter,sans-serif" font-size="10" x="520" y="112">keeps</text> <g fill="none" opacity="0.65" stroke="#697B93" stroke-width="2"> <path d="M174,256 L210,256" marker-end="url(#m36-ahc)"></path> <path d="M374,256 C440,256 470,212 498,196" marker-end="url(#m36-ahc)"></path> <path d="M606,168 L662,168" marker-end="url(#m36-ahc)"></path> <path d="M820,168 L838,168" marker-end="url(#m36-ahc)"></path> </g> <text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="192" y="246">embeds</text> <text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="452" y="214">nearest-neighbor search</text> <text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="634" y="158">snippets</text> <g font-family="Inter,sans-serif"> <g><rect fill="#1a1230" height="56" rx="12" stroke="#c084fc" stroke-width="2" width="150" x="24" y="40"></rect><text fill="#e9d5ff" font-size="14" font-weight="700" text-anchor="middle" x="99" y="66">📄 Document</text><text fill="#c4b5d6" font-size="11" text-anchor="middle" x="99" y="84">.txt / .pdf</text></g> <g><rect fill="#1a1230" height="56" rx="12" stroke="#c084fc" stroke-width="2" width="144" x="210" y="40"></rect><text fill="#e9d5ff" font-size="14" font-weight="700" text-anchor="middle" x="282" y="66">✂️ Chunks</text><text fill="#c4b5d6" font-size="11" text-anchor="middle" x="282" y="84">(chunks)</text></g> <g><rect fill="#1a1230" height="56" rx="12" stroke="#c084fc" stroke-width="2" width="164" x="392" y="40"></rect><text fill="#e9d5ff" font-size="14" font-weight="700" text-anchor="middle" x="474" y="66">🔢 Embeddings</text><text fill="#c4b5d6" font-size="11" text-anchor="middle" x="474" y="84">vectors</text></g> </g> <g filter="url(#m36-glow)"><rect fill="#1a1230" height="76" rx="14" stroke="url(#m36-grad)" stroke-width="2.5" width="206" x="400" y="130"></rect></g> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="503" y="162">🗄️ Vector Store</text> <text fill="#c4b5d6" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="503" y="184">similarity search</text> <g font-family="Inter,sans-serif"> <g><rect fill="#0e1b26" height="56" rx="12" stroke="#697B93" stroke-width="2" width="150" x="24" y="228"></rect><text fill="#bfe6ff" font-size="14" font-weight="700" text-anchor="middle" x="99" y="254">❓ Question</text><text fill="#8fbede" font-size="11" text-anchor="middle" x="99" y="272">from the user</text></g> <g><rect fill="#0e1b26" height="56" rx="12" stroke="#697B93" stroke-width="2" width="164" x="210" y="228"></rect><text fill="#bfe6ff" font-size="13" font-weight="700" text-anchor="middle" x="292" y="254">🔢 Question vector</text><text fill="#8fbede" font-size="11" text-anchor="middle" x="292" y="272">same model</text></g> <g filter="url(#m36-glow)"><rect fill="#1a1230" height="76" rx="14" stroke="url(#m36-grad)" stroke-width="2.5" width="158" x="662" y="130"></rect></g> <text fill="#c084fc" font-size="15" font-weight="700" text-anchor="middle" x="741" y="162">🤖 Local LLM</text> <text fill="#c4b5d6" font-size="11" text-anchor="middle" x="741" y="184">builds the response</text> <g><rect fill="#0e1b26" height="76" rx="14" stroke="#697B93" stroke-width="2" width="148" x="838" y="130"></rect><text fill="#bfe6ff" font-size="15" font-weight="700" text-anchor="middle" x="912" y="162">✅ Answer</text><text fill="#8fbede" font-size="11" text-anchor="middle" x="912" y="184">with sources</text></g> </g> </svg> </div> <p class="text-sm text-neutral-400 mb-6">Read in two rows: above (purple), the <strong class="text-neutral-200">ingestion</strong> — document → chunks → vectors → database. Below (in cyan), the <strong class="text-neutral-200">query</strong> — question → vector → find the neighbors in the database → the <strong class="text-neutral-200">Local LLM</strong> receives the passages and writes the answer. The same embeddings model is used on both sides.</p> <h3 class="text-lg font-semibold text-purple-400 mb-4">The 6 steps, in order</h3> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-neutral-100 mb-1">Chunk — split up the document</h4> <p class="text-neutral-300 text-sm">Split the text into self-contained chunks (e.g., 1 paragraph). Only during ingestion.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-neutral-100 mb-1">Embed — turn into a vector</h4> <p class="text-neutral-300 text-sm">Pass each chunk through the embedding model; each one becomes a vector.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-neutral-100 mb-1">Store — save to the vector database</h4> <p class="text-neutral-300 text-sm">Save the vector + original text in the vector store. Done: document “indexed.”</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">4</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-neutral-100 mb-1">Query — embed the question</h4> <p class="text-neutral-300 text-sm">When you ask a question, embed its text with the <em>same</em> model.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">5</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-neutral-100 mb-1">Retrieve — find the nearest neighbors</h4> <p class="text-neutral-300 text-sm">Ask the database for the N chunks closest to the question vector.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">6</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-neutral-100 mb-1">Generate — respond with context</h4> <p class="text-neutral-300 text-sm">Paste the excerpts into the prompt and ask the local LLM to answer using only them.</p> </div> </div> </div> <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Ingestion</div><div class="text-xs text-neutral-400">chunk·embed·store</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Query</div><div class="text-xs text-neutral-400">query·retrieve·gen</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Same</div><div class="text-xs text-neutral-400">embedding model</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">LLM</div><div class="text-xs text-neutral-400">only at the end</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-6#topico-4" id="topico-4" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">⚡ Running embeddings locally</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-6-t4-p1">Embedding models are <strong class="text-purple-400">small ones</strong> — some are only a few hundred MB and run smoothly even on budget hardware, without a GPU. The <span class="font-mono text-purple-400">nomic-embed-text</span> is a great default to start with: lightweight, good at Portuguese, and already packaged in Ollama. Let’s download it and generate the first vector.</p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">⌨️</span> Practical example: your first embedding</h3> <p class="text-neutral-400 text-sm mb-3"><strong>Objective:</strong> download an embeddings model and turn a sentence into a vector. Paste it into the terminal and then into Python.</p> <div class="font-mono text-xs sm:text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto mb-3"> <div class="text-neutral-500"># 1) download a small embedding model (~270 MB)</div> <div>ollama pull nomic-embed-text</div> <div class="text-neutral-500 mt-3"># 2a) generate a text vector using the Ollama REST API</div> <div>curl http://localhost:11434/api/embeddings -d '{</div> <div>  "model": "nomic-embed-text",</div> <div>  "prompt": "Local AI runs on your machine"</div> <div>}'</div> <div class="text-neutral-500 mt-3"># 2b) or from Python, using the OpenAI SDK pointed at the local instance (module 3.5)</div> <div>from openai import OpenAI</div> <div>client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")</div> <div>v = client.embeddings.create(model="nomic-embed-text",</div> <div>                     input="Local AI runs on your machine")</div> <div>print(len(v.data[0].embedding))  <span class="text-neutral-500"># e.g.: 768 → the vector size</span></div> </div> <p class="text-neutral-400 text-sm"><strong>How to check:</strong> o <span class="font-mono text-purple-400">curl</span> returns a JSON object with a long list of numbers — that's the vector. In Python, <span class="font-mono text-purple-400">len(...)</span> prints a <em>dimension</em> (e.g., 768). If it printed a number, your embeddings are running 100% locally. Save that number: all vectors from the same model have the same size.</p> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300 text-sm">Use <strong>the same embeddings model</strong> to index the documents and embed the question. Mixing models (or switching models midway) breaks search because the vectors no longer live in the same space. Did you switch embedding models? Re-index everything.</p> </div> <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Small</div><div class="text-xs text-neutral-400">runs even without a GPU</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">nomic</div><div class="text-xs text-neutral-400">good default</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">768</div><div class="text-xs text-neutral-400">fixed dimensions</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Same</div><div class="text-xs text-neutral-400">model on both sides</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-6#topico-5" id="topico-5" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🗄️ Simple vector database</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-6-t5-p1">You could store the vectors in a list and compare them one by one—it works with 10 chunks, but becomes painfully slow with 100,000. A <strong class="text-purple-400">vector database</strong> is built for this: it stores vectors and quickly answers the question "which are the N most similar to this one?".</p> <div class="bg-primary/10 rounded-xl border border-primary/40 p-5 mb-6"> <h3 class="text-base font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🆕</span> New here?</h3> <p class="text-neutral-300 text-sm"><strong>"Vector store" / "vector database"</strong> is a database specialized in finding similarities between vectors. Common local options: <strong>Chroma</strong> (easiest to get started, stores on disk with 2 lines), <strong>FAISS</strong> (Meta's library, incredibly fast, no server) and <strong>sqlite-vec</strong> (an extension that adds vector search to the SQLite you already know). They all run locally, without the cloud.</p> </div> <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <h4 class="font-bold text-purple-400 mb-2">🟣 Chroma</h4> <p class="text-neutral-300 text-sm mb-3">Simpler to get started. Persists to disk on its own, user-friendly API.</p> <p class="text-xs text-neutral-400"><strong>Use when:</strong> wants to set up a RAG in minutes.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <h4 class="font-bold text-purple-400 mb-2">🟣 FAISS</h4> <p class="text-neutral-300 text-sm mb-3">Meta’s search library. Very fast, great at scale.</p> <p class="text-xs text-neutral-400"><strong>Use when:</strong> there are many vectors, and speed matters.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <h4 class="font-bold text-purple-400 mb-2">🟣 sqlite-vec</h4> <p class="text-neutral-300 text-sm mb-3">Vector search inside a SQLite file. No server.</p> <p class="text-xs text-neutral-400"><strong>Use when:</strong> already uses SQLite and wants a single file.</p> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">⌨️</span> Minimal setup with Chroma</h3> <p class="text-neutral-400 text-sm mb-3"><strong>Objective:</strong> store a vector and find the closest match—the heart of RAG, in isolation.</p> <div class="font-mono text-xs sm:text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto mb-3"><pre class="whitespace-pre leading-relaxed"><span class="text-neutral-500"># pip install chromadb</span>
 import chromadb
 
 db  = chromadb.PersistentClient(path="./meu_rag")   <span class="text-neutral-500"># guarda em disco</span>
@@ -546,37 +99,7 @@ col.add(ids=["1"],
 
 <span class="text-neutral-500"># buscar: os 3 mais parecidos com o vetor da pergunta</span>
 hits = col.query(query_embeddings=[[0.10, -0.01, 0.90]], n_results=3)
-print(hits["documents"])   <span class="text-neutral-500"># → o(s) trecho(s) recuperado(s)</span></pre></div>
-<p class="text-neutral-400 text-sm"><strong>How to check:</strong> run it twice. The <span class="font-mono text-purple-400">PersistentClient</span> writes to <span class="font-mono text-purple-400">./meu_rag</span>, so on the second run the document is already there without needing to add it again. The <span class="font-mono text-purple-400">query</span> should return the text you saved.</p>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300 text-sm">Always keep the <strong>original text alongside the vector</strong> (the field <span class="font-mono text-purple-400">documents</span>). The vector is only used to <em>find</em>; what you paste into the prompt is the text. A vector database without the text stored is a search that finds the right spot but can’t show you the content.</p>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Keeps</div><div class="text-xs text-neutral-400">vector + text</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Search</div><div class="text-xs text-neutral-400">the N neighbors</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Local</div><div class="text-xs text-neutral-400">on disk, with no cloud</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Fast</div><div class="text-xs text-neutral-400">even with many</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-6#topico-6" id="topico-6" style="scroll-margin-top:5rem">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">🚀 A minimal end-to-end RAG</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-6-t6-p1">Time to put it all together. This script handles the complete RAG workflow: it reads a <span class="font-mono text-purple-400">.txt</span>, breaks it into chunks, embeds and stores them, then answers a question using <strong class="text-purple-400">only what's in the document</strong> — everything in your Ollama. The sections marked with <span class="font-mono text-purple-400">&lt;...&gt;</span> are what you swap.</p>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">⌨️</span> Practical example: full RAG in ~25 lines</h3>
-<p class="text-neutral-400 text-sm mb-3"><strong>Objective:</strong> answer a question whose answer exists only in your file. Save it as <span class="font-mono text-purple-400">rag.py</span> and run.</p>
-<div class="font-mono text-xs sm:text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto mb-3"><pre class="whitespace-pre leading-relaxed"><span class="text-neutral-500"># pip install chromadb openai   (Ollama já rodando)</span>
+print(hits["documents"])   <span class="text-neutral-500"># → o(s) trecho(s) recuperado(s)</span></pre></div> <p class="text-neutral-400 text-sm"><strong>How to check:</strong> run it twice. The <span class="font-mono text-purple-400">PersistentClient</span> writes to <span class="font-mono text-purple-400">./meu_rag</span>, so on the second run the document is already there without needing to add it again. The <span class="font-mono text-purple-400">query</span> should return the text you saved.</p> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300 text-sm">Always keep the <strong>original text alongside the vector</strong> (the field <span class="font-mono text-purple-400">documents</span>). The vector is only used to <em>find</em>; what you paste into the prompt is the text. A vector database without the text stored is a search that finds the right spot but can’t show you the content.</p> </div> <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Keeps</div><div class="text-xs text-neutral-400">vector + text</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Search</div><div class="text-xs text-neutral-400">the N neighbors</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Local</div><div class="text-xs text-neutral-400">on disk, with no cloud</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Fast</div><div class="text-xs text-neutral-400">even with many</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-6#topico-6" id="topico-6" style="scroll-margin-top:5rem"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🚀 A minimal end-to-end RAG</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-6-t6-p1">Time to put it all together. This script handles the complete RAG workflow: it reads a <span class="font-mono text-purple-400">.txt</span>, breaks it into chunks, embeds and stores them, then answers a question using <strong class="text-purple-400">only what's in the document</strong> — everything in your Ollama. The sections marked with <span class="font-mono text-purple-400">&lt;...&gt;</span> are what you swap.</p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">⌨️</span> Practical example: full RAG in ~25 lines</h3> <p class="text-neutral-400 text-sm mb-3"><strong>Objective:</strong> answer a question whose answer exists only in your file. Save it as <span class="font-mono text-purple-400">rag.py</span> and run.</p> <div class="font-mono text-xs sm:text-sm bg-dark-900 rounded-lg p-4 border border-dark-600 text-neutral-200 overflow-x-auto mb-3"><pre class="whitespace-pre leading-relaxed"><span class="text-neutral-500"># pip install chromadb openai   (Ollama já rodando)</span>
 from openai import OpenAI
 import chromadb
 
@@ -587,7 +110,7 @@ LLM = "qwen2.5:7b"                       <span class="text-neutral-500"># &lt;tr
 def embed(txt):
     return client.embeddings.create(model=EMB, input=txt).data[0].embedding
 
-<span class="text-neutral-500"># 1) INGESTêO: lê o .txt, quebra em chunks, embeda e guarda</span>
+<span class="text-neutral-500"># 1) INGESTão: lê o .txt, quebra em chunks, embeda e guarda</span>
 texto  = open("notas.txt").read()        <span class="text-neutral-500"># &lt;seu arquivo .txt&gt;</span>
 chunks = [c for c in texto.split("\n\n") if c.strip()]   <span class="text-neutral-500"># 1 parágrafo = 1 chunk</span>
 col = chromadb.Client().create_collection("notas")
@@ -604,97 +127,16 @@ resp = client.chat.completions.create(model=LLM, messages=[
   {"role": "system", "content": "Responda SO com base no contexto. Se nao houver, diga 'nao sei'."},
   {"role": "user",   "content": f"Contexto:\n{contexto}\n\nPergunta: {pergunta}"}
 ])
-print(resp.choices[0].message.content)</pre></div>
-<p class="text-neutral-400 text-sm"><strong>How to check:</strong> create one <span class="font-mono text-purple-400">notas.txt</span> with a fact that the model <em>there'd be no way to know</em> — e.g., the line <span class="font-mono text-purple-400">The office wifi password is roxo-1234</span>. Run it and ask the question above: if the answer includes <span class="font-mono text-purple-400">roxo-1234</span>, RAG worked—the model got it right only because the passage came from the <strong>your</strong> document. Now ask something that <em>no</em> is in the file: it should respond <span class="font-mono text-purple-400">I don't know</span> instead of making things up.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ RAG that works</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Self-contained chunks of the right size</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Same embedding model for ingestion and queries</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>System prompt says to use ONLY the context</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Shows the source for every answer</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ RAG that fails</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Huge chunk (entire document) or too fragmented</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>You switched the embedding model and didn’t re-index</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>No “don’t make things up” rule — the model hallucinates</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Puts too much text in the prompt and overflows the context</span></li>
-</ul>
-</div>
-</div>
-<!-- CHECAGEM LEVE -->
-<div class="ARCKHÉ-check mb-6 bg-dark-800 border border-dark-600 rounded-xl p-6" data-ARCKHÉ-check="modulo-3-6#q1">
-<p class="font-medium mb-4">Self-check (optional): what does RAG do in practice?</p>
-<div class="ARCKHÉ-check-options space-y-2">
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="0" type="button">A) Retrain the model with your documents</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">B) Finds relevant passages in your documents and injects them as context into the prompt — without retraining</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="2" type="button">C) Automatically increases the model’s context window</button>
-</div>
-<div aria-live="polite" class="mt-4 text-sm" data-ARCKHÉ-check-feedback="" role="status"></div>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Ingests</div><div class="text-xs text-neutral-400">.txt → vetores</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Search</div><div class="text-xs text-neutral-400">neighbors of the question</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Responds</div><div class="text-xs text-neutral-400">only with the context</div></div>
-<div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">100%</div><div class="text-xs text-neutral-400">local</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span>
-<span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span>
-</button>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Module summary</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Embeddings = meaning in numbers</strong><span class="text-neutral-400"> — similar texts become nearby points; searching becomes finding neighbors.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">RAG provides memory without retraining</strong><span class="text-neutral-400"> — finds the right passages and adds them to the prompt; answers questions about YOUR data.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Anatomy: ingestion + query</strong><span class="text-neutral-400"> — chunk·embed·store, then query·retrieve·generate, using the same embedding model.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Everything local, in just a few lines</strong><span class="text-neutral-400"> — nomic-embed-text + Chroma + Ollama = a complete RAG setup, with no cloud.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-purple-400 mb-2">Next:</h3>
-<p class="text-neutral-300">Track 4 — Advanced &amp; 24/7 Agents · you’ll move from “running and serving models” to putting them to work on their own, all the time.</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-3-5.html">← Module 3.5</a>
-<a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="../trilha4/index.html">Track 4: Advanced &amp; 24/7 Agents →</a>
-</div>
-</div>
-</section>
-</main>
-</div>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Local AI Masterclass · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    function toggleTopic(button){const t=button.closest('.topic-item');const e=t.querySelector('.topic-explanation');const c=button.closest('.bg-dark-800');if(c){c.querySelectorAll('.topic-explanation.active').forEach(x=>{if(x!==e)x.classList.remove('active')})}e.classList.toggle('active');const ex=e.classList.contains('active');button.setAttribute('aria-expanded',ex?'true':'false')}
+print(resp.choices[0].message.content)</pre></div> <p class="text-neutral-400 text-sm"><strong>How to check:</strong> create one <span class="font-mono text-purple-400">notas.txt</span> with a fact that the model <em>there'd be no way to know</em> — e.g., the line <span class="font-mono text-purple-400">The office wifi password is roxo-1234</span>. Run it and ask the question above: if the answer includes <span class="font-mono text-purple-400">roxo-1234</span>, RAG worked—the model got it right only because the passage came from the <strong>your</strong> document. Now ask something that <em>no</em> is in the file: it should respond <span class="font-mono text-purple-400">I don't know</span> instead of making things up.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ RAG that works</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Self-contained chunks of the right size</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Same embedding model for ingestion and queries</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>System prompt says to use ONLY the context</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400">✓</span><span>Shows the source for every answer</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ RAG that fails</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Huge chunk (entire document) or too fragmented</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>You switched the embedding model and didn’t re-index</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>No “don’t make things up” rule — the model hallucinates</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Puts too much text in the prompt and overflows the context</span></li> </ul> </div> </div> <div class="ARCKHÉ-check mb-6 bg-dark-800 border border-dark-600 rounded-xl p-6" data-arckhé-check="modulo-3-6#q1"> <p class="font-medium mb-4">Self-check (optional): what does RAG do in practice?</p> <div class="ARCKHÉ-check-options space-y-2"> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="0" type="button">A) Retrain the model with your documents</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="1" type="button">B) Finds relevant passages in your documents and injects them as context into the prompt — without retraining</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="2" type="button">C) Automatically increases the model’s context window</button> </div> <div aria-live="polite" class="mt-4 text-sm" data-arckhé-check-feedback="" role="status"></div> </div> <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Ingests</div><div class="text-xs text-neutral-400">.txt → vetores</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Search</div><div class="text-xs text-neutral-400">neighbors of the question</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">Responds</div><div class="text-xs text-neutral-400">only with the context</div></div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"><div class="text-purple-400 font-bold text-sm mb-1">100%</div><div class="text-xs text-neutral-400">local</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span><span aria-hidden="true" class="ARCKHÉ-ico-done">●</span> <span class="ARCKHÉ-label-todo">Mark as read</span><span class="ARCKHÉ-label-done">Read ✓</span> </button> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📌</span> Module summary</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Embeddings = meaning in numbers</strong><span class="text-neutral-400"> — similar texts become nearby points; searching becomes finding neighbors.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">RAG provides memory without retraining</strong><span class="text-neutral-400"> — finds the right passages and adds them to the prompt; answers questions about YOUR data.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Anatomy: ingestion + query</strong><span class="text-neutral-400"> — chunk·embed·store, then query·retrieve·generate, using the same embedding model.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Everything local, in just a few lines</strong><span class="text-neutral-400"> — nomic-embed-text + Chroma + Ollama = a complete RAG setup, with no cloud.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-purple-400 mb-2">Next:</h3> <p class="text-neutral-300">Track 4 — Advanced &amp; 24/7 Agents · you’ll move from “running and serving models” to putting them to work on their own, all the time.</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-3-5.html">← Module 3.5</a> <a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="../trilha4/index.html">Track 4: Advanced &amp; 24/7 Agents →</a> </div> </div> </section> </main> </div> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Local AI Masterclass · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a></p> </div> </footer> <script> function toggleTopic(button){const t=button.closest('.topic-item');const e=t.querySelector('.topic-explanation');const c=button.closest('.bg-dark-800');if(c){c.querySelectorAll('.topic-explanation.active').forEach(x=>{if(x!==e)x.classList.remove('active')})}e.classList.toggle('active');const ex=e.classList.contains('active');button.setAttribute('aria-expanded',ex?'true':'false')}
     const themeToggle=document.getElementById('theme-toggle');const di=document.getElementById('theme-toggle-dark-icon');const li=document.getElementById('theme-toggle-light-icon');const root=document.documentElement;
     function syncIcons(){if(root.classList.contains('dark')){li.classList.remove('hidden');di.classList.add('hidden')}else{di.classList.remove('hidden');li.classList.add('hidden')}}
     syncIcons();
     if(themeToggle){themeToggle.addEventListener('click',()=>{root.classList.toggle('dark');localStorage.setItem('theme',root.classList.contains('dark')?'dark':'light');try{var pr=JSON.parse(localStorage.getItem('ARCKHÉ.prefs')||'{}');pr.theme=root.classList.contains('dark')?'ARCKHÉ-dark':'claro';localStorage.setItem('ARCKHÉ.prefs',JSON.stringify(pr));}catch(e){}syncIcons();})}
     function openModal(id){const m=document.getElementById(id);if(m){m.classList.remove('hidden');document.body.style.overflow='hidden'}}
     function closeModal(){document.querySelectorAll('.modal').forEach(m=>m.classList.add('hidden'));document.body.style.overflow='auto'}
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-  </script>
-<script src="../../../assets/learn.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded',function(){
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()}); </script> <script src="../../../assets/learn.js"></script> <script> document.addEventListener('DOMContentLoaded',function(){
       if(window.ARCKHÉ&&typeof ARCKHÉ.init==='function'){
         ARCKHÉ.init();
-        if(ARCKHÉ.registerCheck){ARCKHÉ.registerCheck('modulo-3-6#q1',{answer:1,explain:{0:'Nêo. RAG nêo treina nem altera os pesos do modelo — ele recupera texto e injeta no prompt.',1:'Isso. Busca por similaridade + trechos no prompt = respostas sobre os seus dados, sem retreinar.',2:'Nêo diretamente. O RAG seleciona os trechos mais relevantes para caber no contexto, em vez de só aumentá-lo.'}});}
+        if(ARCKHÉ.registerCheck){ARCKHÉ.registerCheck('modulo-3-6#q1',{answer:1,explain:{0:'Não. RAG não treina nem altera os pesos do modelo — ele recupera texto e injeta no prompt.',1:'Isso. Busca por similaridade + trechos no prompt = respostas sobre os seus dados, sem retreinar.',2:'Não diretamente. O RAG seleciona os trechos mais relevantes para caber no contexto, em vez de só aumentá-lo.'}});}
       }
-    });
-  </script>
-</body>
-</html>
+    }); </script> </body> </html> 

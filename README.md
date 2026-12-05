@@ -24,7 +24,7 @@ Feito com o padrão ARCKHÉ AI · [https://linnoff88-dev.github.io/arckhe-local-
 <!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/cursos/187-ia-local-masterclass-ia-na-sua-maquina-soberania-privacidade-e-agentes-24-7/)
-- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/cursos/)
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/)
 <!-- /arckhe-backlink:v1 -->

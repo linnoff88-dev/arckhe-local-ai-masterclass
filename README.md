@@ -19,7 +19,7 @@ Página única, self-contained (HTML + Tailwind CDN + JS inline), com camada de 
 
 Acesse: **https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/**
 
-Feito com o padrão ARCKHÉ AI · [https://linnoff88-dev.github.io/arckhe-local-ai-masterclass](https://linnoff88-dev.github.io/arckhe-local-ai-masterclass)
+Feito com o padrão ARCKHÉ AI · [https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/](https://linnoff88-dev.github.io/arckhe-local-ai-masterclass/)
 
 <!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
